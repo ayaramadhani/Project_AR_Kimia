@@ -4,6 +4,11 @@ using UnityEngine.SceneManagement;
 
 public class GameModeController : MonoBehaviour
 {
+    [Header("Standalone Encyclopedia")]
+    [SerializeField] private ARKimia.UI.EncyclopediaBookUI encyclopediaBook;
+
+    public ARKimia.UI.EncyclopediaBookUI EncyclopediaBook => encyclopediaBook;
+
     // Membuka Scene AR
     public void OpenAR()
     {
@@ -20,12 +25,22 @@ public class GameModeController : MonoBehaviour
         // Scene Quiz belum dihubungkan.
     }
 
-    // Membuka Scene Ensiklopedia
+    // Membuka Ensiklopedia
     public void OpenEncyclopedia()
     {
-        Debug.Log("Tombol Ensiklopedia ditekan.");
+        if (encyclopediaBook != null)
+        {
+            Debug.Log("Tombol Ensiklopedia ditekan. Membuka buku Ensiklopedia di GameMode.");
 
-        // Scene Ensiklopedia belum dihubungkan.
+            encyclopediaBook.OpenIndex();
+            return;
+        }
+
+        Debug.Log("Tombol Ensiklopedia ditekan. Membuka ARScene -> Ensiklopedia.");
+
+        ARKimia._UI._EncyclopediaBookUI._OpenOnNextSceneLoad = true;
+
+        SceneManager.LoadScene("ARScene");
     }
 
     // Kembali ke Main Menu

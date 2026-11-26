@@ -689,7 +689,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 10, y: 10}
   m_Shadows:
-    m_Type: 2
+    m_Type: 0
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -894,6 +894,7 @@ MonoBehaviour:
   elementData: {fileID: 11400000, guid: 64c0b318be4c98443a949a0e344a1dcc, type: 2}
   allowExtendedTracking: 0
   lostDebounceSeconds: 0.5
+  visualLostGraceSeconds: 0.35
   spawnPlaceholderIfNoPrefab: 1
   modelLocalOffset: {x: 0, y: 0.045, z: 0}
   placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
@@ -992,6 +993,7 @@ MonoBehaviour:
   elementData: {fileID: 11400000, guid: 7cf2683f856616c45a106f2cd0f2850b, type: 2}
   allowExtendedTracking: 0
   lostDebounceSeconds: 0.5
+  visualLostGraceSeconds: 0.35
   spawnPlaceholderIfNoPrefab: 1
   modelLocalOffset: {x: 0, y: 0.045, z: 0}
   placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
@@ -1375,6 +1377,7 @@ MonoBehaviour:
   elementData: {fileID: 11400000, guid: 415c4befdbbc3534b9b13545f60d3873, type: 2}
   allowExtendedTracking: 0
   lostDebounceSeconds: 0.5
+  visualLostGraceSeconds: 0.35
   spawnPlaceholderIfNoPrefab: 1
   modelLocalOffset: {x: 0, y: 0.045, z: 0}
   placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
@@ -2589,6 +2592,7 @@ MonoBehaviour:
   elementData: {fileID: 11400000, guid: 1203d0351e30b3947b4527e5721cc479, type: 2}
   allowExtendedTracking: 0
   lostDebounceSeconds: 0.5
+  visualLostGraceSeconds: 0.35
   spawnPlaceholderIfNoPrefab: 1
   modelLocalOffset: {x: 0, y: 0.045, z: 0}
   placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}

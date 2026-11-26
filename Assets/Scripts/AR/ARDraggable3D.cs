@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -19,17 +20,55 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     private Plane dragPlane;
     private Vector3 grabOffset;
 
-    private Camera Cam => arCamera != null ? arCamera : Camera.main;
+    // Menyimpan posisi awal objek dan status kepemilikan marker
+    private Vector3 initialLocalPosition;
+    private bool hasInitialLocalPosition;
+    private bool isMarkerOwned;
+
+    // Mencari kamera AR
+    private Camera Cam => arCamera != null
+        ? arCamera
+        : (Camera.main != null ? Camera.main : FindAnyObjectByType<Camera>());
+
+    private void Awake()
+    {
+        CacheOwnershipAndOrigin();
+    }
+
+    private void CacheOwnershipAndOrigin()
+    {
+        if (!hasInitialLocalPosition)
+        {
+            initialLocalPosition = transform.localPosition;
+            hasInitialLocalPosition = true;
+        }
+
+        isMarkerOwned = GetComponentInParent<ARKimia.Tracking.ElementTargetHandler>() != null;
+    }
+
+    public void ResetToInitialLocalPosition()
+    {
+        if (!hasInitialLocalPosition)
+            return;
+
+        transform.localPosition = initialLocalPosition;
+    }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        CacheOwnershipAndOrigin();
+
         Camera cam = Cam;
         if (cam == null) return;
 
-        Vector3 normal = moveParallelToScreen ? -cam.transform.forward : Vector3.up;
+        Vector3 normal = moveParallelToScreen
+            ? -cam.transform.forward
+            : Vector3.up;
+
         dragPlane = new Plane(normal, transform.position);
 
         Ray ray = cam.ScreenPointToRay(eventData.position);
+
         if (dragPlane.Raycast(ray, out float enter))
             grabOffset = transform.position - ray.GetPoint(enter);
         else
@@ -42,11 +81,16 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         if (cam == null) return;
 
         Ray ray = cam.ScreenPointToRay(eventData.position);
+
         if (dragPlane.Raycast(ray, out float enter))
             transform.position = ray.GetPoint(enter) + grabOffset;
 
         if (ARDropZone.Instance != null)
-            ARDropZone.Instance.SetHighlight(ARDropZone.Instance.Contains(eventData.position));
+        {
+            ARDropZone.Instance.SetHighlight(
+                ARDropZone.Instance.Contains(eventData.position)
+            );
+        }
     }
 
     public void OnEndDrag(PointerEventData eventData)
@@ -60,8 +104,14 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         {
             onDroppedOnPanel?.Invoke(gameObject);
 
-            if (destroyOnDrop)
+            if (isMarkerOwned)
+            {
+                ResetToInitialLocalPosition();
+            }
+            else if (destroyOnDrop)
+            {
                 Destroy(gameObject);
+            }
         }
     }
 }
