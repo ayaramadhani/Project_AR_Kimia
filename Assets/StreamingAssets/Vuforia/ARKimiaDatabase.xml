@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QCARConfig>
+  <Tracking>
+    <ImageTarget name="nh3" size="10.000000 15.000000" />
+    <ImageTarget name="nacl" size="10.000000 15.000000" />
+    <ImageTarget name="h2o" size="10.000000 15.000000" />
+    <ImageTarget name="co2" size="6.000000 9.000000" />
+    <ImageTarget name="ch4" size="10.000000 15.000000" />
+    <ImageTarget name="s" size="10.000000 15.000000" />
+    <ImageTarget name="o" size="10.000000 15.000000" />
+    <ImageTarget name="na" size="10.000000 15.000000" />
+    <ImageTarget name="n" size="10.000000 15.000000" />
+    <ImageTarget name="mg" size="10.000000 15.000000" />
+    <ImageTarget name="h" size="10.000000 15.000000" />
+    <ImageTarget name="fe" size="10.000000 15.000000" />
+    <ImageTarget name="cl" size="10.000000 15.000000" />
+    <ImageTarget name="ca" size="10.000000 15.000000" />
+    <ImageTarget name="c" size="10.000000 15.000000" />
+  </Tracking>
+</QCARConfig>

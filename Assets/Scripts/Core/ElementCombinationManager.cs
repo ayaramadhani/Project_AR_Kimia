@@ -1283,5 +1283,27 @@ namespace ARKimia.Gameplay
                 OnElementQuantityChanged?.Invoke(element, nextTotal);
             }
         }
+
+    public void RemoveOneManualQuantity(ElementSO element)
+        {
+            if (element == null || IsReactionLocked)
+                return;
+
+            int extra = GetManualExtra(element);
+
+            if (extra <= 0)
+                return;
+
+            extra--;
+
+            if (extra == 0)
+                manualExtras.Remove(element);
+            else
+                manualExtras[element] = extra;
+
+            RecalculateElementQuantity(element, forceNotify: true);
+        }
+
     }
+
 }

@@ -2,15 +2,17 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using ARKimia.Data;
+using ARKimia.Gameplay;
 
 [RequireComponent(typeof(Collider))]
-public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class ARDraggable3D : MonoBehaviour,
+    IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    [Header("Kamera AR (kosongkan = Camera.main)")]
+    [Header("Kamera AR")]
     [SerializeField] private Camera arCamera;
 
     [Header("Bidang gerak")]
-    [Tooltip("ON: bergerak sejajar layar. OFF: bergerak di bidang datar (horizontal).")]
     [SerializeField] private bool moveParallelToScreen = true;
 
     [Header("Saat dilepas di atas panel kanan")]
@@ -19,13 +21,13 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     private Plane dragPlane;
     private Vector3 grabOffset;
-
-    // Menyimpan posisi awal objek dan status kepemilikan marker
     private Vector3 initialLocalPosition;
     private bool hasInitialLocalPosition;
     private bool isMarkerOwned;
 
-    // Mencari kamera AR
+    // Identitas elemen untuk objek virtual
+    private ElementSO elementData;
+
     private Camera Cam => arCamera != null
         ? arCamera
         : (Camera.main != null ? Camera.main : FindAnyObjectByType<Camera>());
@@ -43,15 +45,19 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
             hasInitialLocalPosition = true;
         }
 
-        isMarkerOwned = GetComponentInParent<ARKimia.Tracking.ElementTargetHandler>() != null;
+        isMarkerOwned =
+            GetComponentInParent<ARKimia.Tracking.ElementTargetHandler>() != null;
+    }
+
+    public void SetElementData(ElementSO element)
+    {
+        elementData = element;
     }
 
     public void ResetToInitialLocalPosition()
     {
-        if (!hasInitialLocalPosition)
-            return;
-
-        transform.localPosition = initialLocalPosition;
+        if (hasInitialLocalPosition)
+            transform.localPosition = initialLocalPosition;
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -100,18 +106,33 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
         zone.SetHighlight(false);
 
-        if (zone.Contains(eventData.position))
-        {
-            onDroppedOnPanel?.Invoke(gameObject);
+        if (!zone.Contains(eventData.position))
+            return;
 
-            if (isMarkerOwned)
-            {
-                ResetToInitialLocalPosition();
-            }
-            else if (destroyOnDrop)
-            {
-                Destroy(gameObject);
-            }
+        onDroppedOnPanel?.Invoke(gameObject);
+
+        // Model dari marker hanya dikembalikan ke posisi awal.
+        if (isMarkerOwned)
+        {
+            ResetToInitialLocalPosition();
+            return;
         }
+
+        // Model virtual harus dihapus dan kuantitasnya dikurangi.
+        DropVisualSpawner spawner = FindAnyObjectByType<DropVisualSpawner>();
+
+        if (spawner != null &&
+            spawner.RemoveSpawnedVisual(gameObject, out ElementSO element))
+        {
+            if (ElementCombinationManager.Instance != null)
+            {
+                ElementCombinationManager.Instance.RemoveOneManualQuantity(element);
+            }
+
+            return;
+        }
+
+        if (destroyOnDrop)
+            Destroy(gameObject);
     }
 }

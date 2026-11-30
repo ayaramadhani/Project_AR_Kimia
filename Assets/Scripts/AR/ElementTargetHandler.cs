@@ -142,7 +142,7 @@ namespace ARKimia.Tracking
                 ? Mathf.Min(visualLostGraceSeconds, lostDebounceSeconds)
                 : visualLostGraceSeconds;
 
-            if (grace <= 0f || !isActiveAndEnabled)
+            if (grace <= 0f || !isActiveAndEnabled || !gameObject.activeInHierarchy)
             {
                 CancelVisualLostGrace();
                 RefreshVisualVisibility();
@@ -152,7 +152,7 @@ namespace ARKimia.Tracking
                 visualLostCoroutine = StartCoroutine(VisualLostGraceRoutine(grace));
             }
 
-            if (lostDebounceSeconds <= 0f || !isActiveAndEnabled)
+            if (lostDebounceSeconds <= 0f || !isActiveAndEnabled || !gameObject.activeInHierarchy)
             {
                 CompleteTargetLost();
             }
@@ -257,7 +257,15 @@ namespace ARKimia.Tracking
             if (visualRoot != null || elementData == null)
                 return;
 
-            visualRoot = BuildBohrVisual(elementData, transform, modelLocalOffset, placeholderBaseMaterial, spawnPlaceholderIfNoPrefab);
+            visualRoot = BuildBohrVisual(
+                elementData,
+                transform,
+                modelLocalOffset,
+                placeholderBaseMaterial,
+                spawnPlaceholderIfNoPrefab
+            );
+
+            SetupVisualDraggable(visualRoot);
         }
 
         public static GameObject BuildBohrVisual(
@@ -403,6 +411,32 @@ namespace ARKimia.Tracking
             {
                 rend.material.color = color;
             }
+        }
+
+        private void SetupVisualDraggable(GameObject root)
+        {
+            if (root == null)
+                return;
+
+            // Tambahkan Collider jika belum tersedia.
+            if (root.GetComponent<Collider>() == null &&
+                root.GetComponentInChildren<Collider>() == null)
+            {
+                SphereCollider collider = root.AddComponent<SphereCollider>();
+                collider.radius = 0.07f;
+                collider.isTrigger = false;
+            }
+
+            // Tambahkan komponen drag jika belum tersedia.
+            ARDraggable3D draggable = root.GetComponent<ARDraggable3D>();
+
+            if (draggable == null)
+            {
+                draggable = root.AddComponent<ARDraggable3D>();
+            }
+
+            // Simpan posisi awal model.
+            draggable.ResetToInitialLocalPosition();
         }
     }
 }

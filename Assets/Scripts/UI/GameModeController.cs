@@ -30,15 +30,15 @@ public class GameModeController : MonoBehaviour
     {
         if (encyclopediaBook != null)
         {
-            Debug.Log("Tombol Ensiklopedia ditekan. Membuka buku Ensiklopedia di GameMode.");
+            Debug.Log("Membuka buku Ensiklopedia di GameMode.");
 
             encyclopediaBook.OpenIndex();
             return;
         }
 
-        Debug.Log("Tombol Ensiklopedia ditekan. Membuka ARScene -> Ensiklopedia.");
+        Debug.Log("Membuka ARScene -> Ensiklopedia.");
 
-        ARKimia._UI._EncyclopediaBookUI._OpenOnNextSceneLoad = true;
+        ARKimia.UI.EncyclopediaBookUI.OpenOnNextSceneLoad = true;
 
         SceneManager.LoadScene("ARScene");
     }

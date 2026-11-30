@@ -41,20 +41,33 @@ public class DropVisualSpawner : MonoBehaviour
     void OnElement(ElementSO e, Vector2 pos)
     {
         if (e == null) return;
-        if (ElementCombinationManager.Instance != null && !ElementCombinationManager.Instance.CanIncrement(e))
+
+        if (ElementCombinationManager.Instance != null &&
+            !ElementCombinationManager.Instance.CanIncrement(e))
             return;
 
         GameObject go = e.BohrModelPrefab != null
             ? Instantiate(e.BohrModelPrefab)
             : AtomPlaceholder.Create(e, atomSize, null);
+
         Place(go, pos);
+
+        if (go == null) return;
 
         if (!spawnedByElement.TryGetValue(e, out var list))
         {
             list = new List<GameObject>();
             spawnedByElement[e] = list;
         }
+
         list.Add(go);
+
+        ARDraggable3D draggable = go.GetComponent<ARDraggable3D>();
+
+        if (draggable != null)
+        {
+            draggable.SetElementData(e);
+        }
     }
 
     void OnCompound(CompoundSO c, Vector2 pos)
@@ -109,13 +122,15 @@ public class DropVisualSpawner : MonoBehaviour
         if (go == null) return;
 
         Renderer[] renderers = go.GetComponentsInChildren<Renderer>(true);
+
         for (int i = 0; i < renderers.Length; i++)
         {
             renderers[i].shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             renderers[i].receiveShadows = false;
         }
 
-        if (go.GetComponent<Collider>() == null && go.GetComponentInChildren<Collider>() == null)
+        if (go.GetComponent<Collider>() == null &&
+            go.GetComponentInChildren<Collider>() == null)
         {
             var col = go.AddComponent<SphereCollider>();
             col.radius = Mathf.Max(0.03f, atomSize);
@@ -189,4 +204,26 @@ public class DropVisualSpawner : MonoBehaviour
         tmp.outlineWidth = 0.25f;
         return go;
     }
+
+    public bool RemoveSpawnedVisual(GameObject go, out ElementSO element)
+{
+    element = null;
+
+    if (go == null)
+        return false;
+
+    foreach (var pair in spawnedByElement)
+    {
+        if (pair.Value.Contains(go))
+        {
+            element = pair.Key;
+            pair.Value.Remove(go);
+            spawned.Remove(go);
+            Destroy(go);
+            return true;
+        }
+    }
+
+    return false;
+}
 }
