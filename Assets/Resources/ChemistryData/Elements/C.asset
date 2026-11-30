@@ -16,7 +16,7 @@ MonoBehaviour:
   elementName: Karbon
   symbol: C
   atomicNumber: 6
-  themeColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+  themeColor: {r: 0.76862746, g: 0.87058824, b: 0.85882354, a: 1}
   bohrModelPrefab: {fileID: 8451027943610074165, guid: 443b7b10a773161419b7528e99ac943b, type: 3}
   icon: {fileID: 0}
   description: Dasar dari seluruh kimia organik dan kehidupan di Bumi.

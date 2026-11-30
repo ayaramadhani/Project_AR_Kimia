@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d591c011e6487504fafffe9a3e1382e9, type: 3}
   m_Name: CO2
   m_EditorClassIdentifier: Assembly-CSharp::ARKimia.Data.CompoundSO
-  compoundId: comp_co2
+  compoundId: CO2
   compoundName: Karbon Dioksida
   chemicalFormula: CO2
   ingredients:
@@ -20,7 +20,7 @@ MonoBehaviour:
     quantity: 1
   - element: {fileID: 11400000, guid: 7cf2683f856616c45a106f2cd0f2850b, type: 2}
     quantity: 2
-  moleculeModelPrefab: {fileID: 0}
+  moleculeModelPrefab: {fileID: 4587319758154126715, guid: dadb85c4a3b0d5e4d906d111d80c6cfe, type: 3}
   icon: {fileID: 0}
   description: Gas rumah kaca yang penting dalam siklus karbon Bumi dan proses fotosintesis
     tumbuhan.

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d591c011e6487504fafffe9a3e1382e9, type: 3}
   m_Name: NaCl
   m_EditorClassIdentifier: Assembly-CSharp::ARKimia.Data.CompoundSO
-  compoundId: comp_nacl
+  compoundId: NaCl
   compoundName: Garam Dapur (Natrium Klorida)
   chemicalFormula: NaCl
   ingredients:
@@ -20,7 +20,7 @@ MonoBehaviour:
     quantity: 1
   - element: {fileID: 11400000, guid: 1203d0351e30b3947b4527e5721cc479, type: 2}
     quantity: 1
-  moleculeModelPrefab: {fileID: 0}
+  moleculeModelPrefab: {fileID: 7940509807576458947, guid: 1b853b4afd1c8cb4981bf62bf299a6a3, type: 3}
   icon: {fileID: 0}
   description: Senyawa ionik padat kristal putih yang terbentuk dari reaksi unsur
     logam natrium dan gas klorin.

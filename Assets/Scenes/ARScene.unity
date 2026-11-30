@@ -2289,6 +2289,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4678635707012594719, guid: 96b44acb3c26b994691c1777e8557faf, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.89394
+      objectReference: {fileID: 0}
+    - target: {fileID: 4678635707012594719, guid: 96b44acb3c26b994691c1777e8557faf, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.89394
+      objectReference: {fileID: 0}
+    - target: {fileID: 4678635707012594719, guid: 96b44acb3c26b994691c1777e8557faf, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.89394
+      objectReference: {fileID: 0}
+    - target: {fileID: 4678635707012594719, guid: 96b44acb3c26b994691c1777e8557faf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -307
+      objectReference: {fileID: 0}
     - target: {fileID: 5037792307425182082, guid: 96b44acb3c26b994691c1777e8557faf, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -2325,6 +2341,38 @@ PrefabInstance:
       propertyPath: 'uiToHide.Array.data[3]'
       value: 
       objectReference: {fileID: 1815273945}
+    - target: {fileID: 7526602990969933418, guid: 96b44acb3c26b994691c1777e8557faf, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.89394
+      objectReference: {fileID: 0}
+    - target: {fileID: 7526602990969933418, guid: 96b44acb3c26b994691c1777e8557faf, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.89394
+      objectReference: {fileID: 0}
+    - target: {fileID: 7526602990969933418, guid: 96b44acb3c26b994691c1777e8557faf, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.89394
+      objectReference: {fileID: 0}
+    - target: {fileID: 7526602990969933418, guid: 96b44acb3c26b994691c1777e8557faf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -205
+      objectReference: {fileID: 0}
+    - target: {fileID: 7772884423923014241, guid: 96b44acb3c26b994691c1777e8557faf, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.89394
+      objectReference: {fileID: 0}
+    - target: {fileID: 7772884423923014241, guid: 96b44acb3c26b994691c1777e8557faf, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.89394
+      objectReference: {fileID: 0}
+    - target: {fileID: 7772884423923014241, guid: 96b44acb3c26b994691c1777e8557faf, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.89394
+      objectReference: {fileID: 0}
+    - target: {fileID: 7772884423923014241, guid: 96b44acb3c26b994691c1777e8557faf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -102.47003
+      objectReference: {fileID: 0}
     - target: {fileID: 8275108547133987958, guid: 96b44acb3c26b994691c1777e8557faf, type: 3}
       propertyPath: m_LocalScale.x
       value: 2.4247081
@@ -2978,8 +3026,8 @@ MonoBehaviour:
   mDataSetPath: Vuforia/ARKimiaDatabase.xml
   mAspectRatio: 1.5
   mImageTargetType: 0
-  mWidth: 0
-  mHeight: 0
+  mWidth: 0.1
+  mHeight: 0.15
   mRuntimeTexture: {fileID: 0}
   mMotionHint: 1
   mTrackingOptimization: 0
