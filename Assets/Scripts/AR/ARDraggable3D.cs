@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using ARKimia.Data;
+using ARKimia.Gameplay;
 
 [RequireComponent(typeof(Collider))]
 public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
@@ -21,6 +23,7 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     private Vector3 initialLocalPosition;
     private bool hasInitialLocalPosition;
     private bool isMarkerOwned;
+    private ElementSO elementData;
 
     private Camera Cam => arCamera != null
         ? arCamera
@@ -40,6 +43,18 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         }
 
         isMarkerOwned = GetComponentInParent<ARKimia.Tracking.ElementTargetHandler>() != null;
+    }
+
+    public void CaptureInitialLocalPosition()
+    {
+        initialLocalPosition = transform.localPosition;
+        hasInitialLocalPosition = true;
+        isMarkerOwned = GetComponentInParent<ARKimia.Tracking.ElementTargetHandler>() != null;
+    }
+
+    public void SetElementData(ElementSO element)
+    {
+        elementData = element;
     }
 
     public void ResetToInitialLocalPosition()
@@ -86,18 +101,34 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
         zone.SetHighlight(false);
 
-        if (zone.Contains(eventData.position))
-        {
-            onDroppedOnPanel?.Invoke(gameObject);
+        if (!zone.Contains(eventData.position))
+            return;
 
-            if (isMarkerOwned)
+        onDroppedOnPanel?.Invoke(gameObject);
+
+        if (isMarkerOwned)
+        {
+            ResetToInitialLocalPosition();
+            return;
+        }
+
+        DropVisualSpawner spawner = FindAnyObjectByType<DropVisualSpawner>();
+        if (spawner != null && spawner.RemoveSpawnedVisual(gameObject, out ElementSO droppedElement))
+        {
+            if (ElementCombinationManager.Instance != null)
             {
-                ResetToInitialLocalPosition();
+                ElementCombinationManager.Instance.RemoveOneManualQuantity(droppedElement);
             }
-            else if (destroyOnDrop)
+            return;
+        }
+
+        if (destroyOnDrop)
+        {
+            if (ElementCombinationManager.Instance != null && elementData != null)
             {
-                Destroy(gameObject);
+                ElementCombinationManager.Instance.RemoveOneManualQuantity(elementData);
             }
+            Destroy(gameObject);
         }
     }
 }

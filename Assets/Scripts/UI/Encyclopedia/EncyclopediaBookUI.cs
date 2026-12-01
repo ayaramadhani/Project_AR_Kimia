@@ -24,7 +24,7 @@ namespace ARKimia.UI
 
         private static readonly string[] CanonicalCompoundOrder =
         {
-            "H2O", "NaCl", "CO2", "H2SO4", "Fe2O3"
+            "H2O", "NaCl", "CO2", "CH4", "NH3"
         };
 
         [Header("Root & Navigation")]

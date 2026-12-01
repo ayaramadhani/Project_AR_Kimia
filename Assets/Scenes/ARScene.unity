@@ -378,14 +378,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: Marker_Na
+  mTrackableName: na
   mInitializedInEditor: 1
-  mDataSetPath: 
-  mAspectRatio: 1
-  mImageTargetType: 3
+  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mAspectRatio: 1.5
+  mImageTargetType: 0
   mWidth: 0.1
-  mHeight: 0.1
-  mRuntimeTexture: {fileID: 2800000, guid: 0cb64d4b2c6f0e04eac68f4cd9a948e0, type: 3}
+  mHeight: 0.15
+  mRuntimeTexture: {fileID: 0}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
@@ -419,8 +419,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
   mObserverBehaviour: {fileID: 454528064}
   mHiddenRoot: {fileID: 0}
-  mTargetName: Marker_Na
-  mDatasetName: 
+  mTargetName: na
+  mDatasetName: Vuforia/ARKimiaDatabase.xml
   mCastedBehaviour: {fileID: 454528064}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
@@ -477,14 +477,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: Marker_O
+  mTrackableName: o
   mInitializedInEditor: 1
-  mDataSetPath: 
-  mAspectRatio: 1
-  mImageTargetType: 3
+  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mAspectRatio: 1.5
+  mImageTargetType: 0
   mWidth: 0.1
-  mHeight: 0.1
-  mRuntimeTexture: {fileID: 2800000, guid: f76f49a478272074ab8a1184c25c583d, type: 3}
+  mHeight: 0.15
+  mRuntimeTexture: {fileID: 0}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
@@ -518,8 +518,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
   mObserverBehaviour: {fileID: 676717831}
   mHiddenRoot: {fileID: 0}
-  mTargetName: Marker_O
-  mDatasetName: 
+  mTargetName: o
+  mDatasetName: Vuforia/ARKimiaDatabase.xml
   mCastedBehaviour: {fileID: 676717831}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
@@ -651,6 +651,303 @@ MonoBehaviour:
   distance: 0.42
   atomSize: 0.036
   maxVisuals: 10
+--- !u!1 &1083225303
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1083225306}
+  - component: {fileID: 1083225305}
+  - component: {fileID: 1083225304}
+  - component: {fileID: 1083225307}
+  m_Layer: 0
+  m_Name: ImageTarget_S
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1083225304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083225303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c8f07ad342f79f4c9b8ef5300e73fd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ARKimia.Tracking.ElementTargetHandler
+  elementData: {fileID: 11400000, guid: 6a4fdad8d3907d14ca85d49b09cf6175, type: 2}
+  allowExtendedTracking: 0
+  lostDebounceSeconds: 0.5
+  visualLostGraceSeconds: 0.35
+  spawnPlaceholderIfNoPrefab: 1
+  modelLocalOffset: {x: 0, y: 0.045, z: 0}
+  placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+--- !u!114 &1083225305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083225303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1631628248, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetBehaviour
+  PreviewVisible: 1
+  RuntimeOcclusion: 0
+  RuntimeCollider: 0
+  mTrackableName: s
+  mInitializedInEditor: 1
+  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mAspectRatio: 1.5
+  mImageTargetType: 0
+  mWidth: 0.1
+  mHeight: 0.15
+  mRuntimeTexture: {fileID: 0}
+  mMotionHint: 1
+  mTrackingOptimization: 0
+  mTrackingOptimizationNeedsUpgrade: 1
+  mPreview: {fileID: 1083225307}
+--- !u!4 &1083225306
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083225303}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.07, y: 0, z: -0.22}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1083225307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083225303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
+  mObserverBehaviour: {fileID: 1083225305}
+  mHiddenRoot: {fileID: 0}
+  mTargetName: s
+  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mCastedBehaviour: {fileID: 1083225305}
+  mMeshFilter: {fileID: 0}
+  mMeshRenderer: {fileID: 0}
+--- !u!1 &1091722965
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1091722968}
+  - component: {fileID: 1091722967}
+  - component: {fileID: 1091722966}
+  - component: {fileID: 1091722969}
+  m_Layer: 0
+  m_Name: ImageTarget_Mg
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1091722966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1091722965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c8f07ad342f79f4c9b8ef5300e73fd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ARKimia.Tracking.ElementTargetHandler
+  elementData: {fileID: 11400000, guid: de20d84f032d36b4c9ff5e039897633a, type: 2}
+  allowExtendedTracking: 0
+  lostDebounceSeconds: 0.5
+  visualLostGraceSeconds: 0.35
+  spawnPlaceholderIfNoPrefab: 1
+  modelLocalOffset: {x: 0, y: 0.045, z: 0}
+  placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+--- !u!114 &1091722967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1091722965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1631628248, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetBehaviour
+  PreviewVisible: 1
+  RuntimeOcclusion: 0
+  RuntimeCollider: 0
+  mTrackableName: mg
+  mInitializedInEditor: 1
+  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mAspectRatio: 1.5
+  mImageTargetType: 0
+  mWidth: 0.1
+  mHeight: 0.15
+  mRuntimeTexture: {fileID: 0}
+  mMotionHint: 1
+  mTrackingOptimization: 0
+  mTrackingOptimizationNeedsUpgrade: 1
+  mPreview: {fileID: 1091722969}
+--- !u!4 &1091722968
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1091722965}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.28, y: 0, z: -0.22}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1091722969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1091722965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
+  mObserverBehaviour: {fileID: 1091722967}
+  mHiddenRoot: {fileID: 0}
+  mTargetName: mg
+  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mCastedBehaviour: {fileID: 1091722967}
+  mMeshFilter: {fileID: 0}
+  mMeshRenderer: {fileID: 0}
+--- !u!1 &1125084675
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1125084678}
+  - component: {fileID: 1125084677}
+  - component: {fileID: 1125084676}
+  - component: {fileID: 1125084679}
+  m_Layer: 0
+  m_Name: ImageTarget_Ca
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1125084676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1125084675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c8f07ad342f79f4c9b8ef5300e73fd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ARKimia.Tracking.ElementTargetHandler
+  elementData: {fileID: 11400000, guid: 97510ad0171750a4cbcee4ab490524e7, type: 2}
+  allowExtendedTracking: 0
+  lostDebounceSeconds: 0.5
+  visualLostGraceSeconds: 0.35
+  spawnPlaceholderIfNoPrefab: 1
+  modelLocalOffset: {x: 0, y: 0.045, z: 0}
+  placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+--- !u!114 &1125084677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1125084675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1631628248, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetBehaviour
+  PreviewVisible: 1
+  RuntimeOcclusion: 0
+  RuntimeCollider: 0
+  mTrackableName: ca
+  mInitializedInEditor: 1
+  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mAspectRatio: 1.5
+  mImageTargetType: 0
+  mWidth: 0.1
+  mHeight: 0.15
+  mRuntimeTexture: {fileID: 0}
+  mMotionHint: 1
+  mTrackingOptimization: 0
+  mTrackingOptimizationNeedsUpgrade: 1
+  mPreview: {fileID: 1125084679}
+--- !u!4 &1125084678
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1125084675}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.49, y: 0, z: -0.22}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1125084679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1125084675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
+  mObserverBehaviour: {fileID: 1125084677}
+  mHiddenRoot: {fileID: 0}
+  mTargetName: ca
+  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mCastedBehaviour: {fileID: 1125084677}
+  mMeshFilter: {fileID: 0}
+  mMeshRenderer: {fileID: 0}
 --- !u!1 &1137327861
 GameObject:
   m_ObjectHideFlags: 0
@@ -704,14 +1001,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: Marker_H
+  mTrackableName: h
   mInitializedInEditor: 1
-  mDataSetPath: 
-  mAspectRatio: 1
-  mImageTargetType: 3
+  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mAspectRatio: 1.5
+  mImageTargetType: 0
   mWidth: 0.1
-  mHeight: 0.1
-  mRuntimeTexture: {fileID: 2800000, guid: 8e16314b2f6b3744fb701a84aba4a886, type: 3}
+  mHeight: 0.15
+  mRuntimeTexture: {fileID: 0}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
@@ -745,9 +1042,306 @@ MonoBehaviour:
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
   mObserverBehaviour: {fileID: 1137327864}
   mHiddenRoot: {fileID: 0}
-  mTargetName: Marker_H
-  mDatasetName: 
+  mTargetName: h
+  mDatasetName: Vuforia/ARKimiaDatabase.xml
   mCastedBehaviour: {fileID: 1137327864}
+  mMeshFilter: {fileID: 0}
+  mMeshRenderer: {fileID: 0}
+--- !u!1 &1359456140
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1359456143}
+  - component: {fileID: 1359456142}
+  - component: {fileID: 1359456141}
+  - component: {fileID: 1359456144}
+  m_Layer: 0
+  m_Name: ImageTarget_N
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1359456141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359456140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c8f07ad342f79f4c9b8ef5300e73fd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ARKimia.Tracking.ElementTargetHandler
+  elementData: {fileID: 11400000, guid: b002accfeaca7f240ab167391e376e87, type: 2}
+  allowExtendedTracking: 0
+  lostDebounceSeconds: 0.5
+  visualLostGraceSeconds: 0.35
+  spawnPlaceholderIfNoPrefab: 1
+  modelLocalOffset: {x: 0, y: 0.045, z: 0}
+  placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+--- !u!114 &1359456142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359456140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1631628248, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetBehaviour
+  PreviewVisible: 1
+  RuntimeOcclusion: 0
+  RuntimeCollider: 0
+  mTrackableName: n
+  mInitializedInEditor: 1
+  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mAspectRatio: 1.5
+  mImageTargetType: 0
+  mWidth: 0.1
+  mHeight: 0.15
+  mRuntimeTexture: {fileID: 0}
+  mMotionHint: 1
+  mTrackingOptimization: 0
+  mTrackingOptimizationNeedsUpgrade: 1
+  mPreview: {fileID: 1359456144}
+--- !u!4 &1359456143
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359456140}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.14, y: 0, z: -0.22}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1359456144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359456140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
+  mObserverBehaviour: {fileID: 1359456142}
+  mHiddenRoot: {fileID: 0}
+  mTargetName: n
+  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mCastedBehaviour: {fileID: 1359456142}
+  mMeshFilter: {fileID: 0}
+  mMeshRenderer: {fileID: 0}
+--- !u!1 &1424534980
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1424534983}
+  - component: {fileID: 1424534982}
+  - component: {fileID: 1424534981}
+  - component: {fileID: 1424534984}
+  m_Layer: 0
+  m_Name: ImageTarget_Fe
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1424534981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1424534980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c8f07ad342f79f4c9b8ef5300e73fd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ARKimia.Tracking.ElementTargetHandler
+  elementData: {fileID: 11400000, guid: fba39be29334db541927afa7927774fd, type: 2}
+  allowExtendedTracking: 0
+  lostDebounceSeconds: 0.5
+  visualLostGraceSeconds: 0.35
+  spawnPlaceholderIfNoPrefab: 1
+  modelLocalOffset: {x: 0, y: 0.045, z: 0}
+  placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+--- !u!114 &1424534982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1424534980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1631628248, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetBehaviour
+  PreviewVisible: 1
+  RuntimeOcclusion: 0
+  RuntimeCollider: 0
+  mTrackableName: fe
+  mInitializedInEditor: 1
+  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mAspectRatio: 1.5
+  mImageTargetType: 0
+  mWidth: 0.1
+  mHeight: 0.15
+  mRuntimeTexture: {fileID: 0}
+  mMotionHint: 1
+  mTrackingOptimization: 0
+  mTrackingOptimizationNeedsUpgrade: 1
+  mPreview: {fileID: 1424534984}
+--- !u!4 &1424534983
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1424534980}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.7, y: 0, z: -0.22}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1424534984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1424534980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
+  mObserverBehaviour: {fileID: 1424534982}
+  mHiddenRoot: {fileID: 0}
+  mTargetName: fe
+  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mCastedBehaviour: {fileID: 1424534982}
+  mMeshFilter: {fileID: 0}
+  mMeshRenderer: {fileID: 0}
+--- !u!1 &1765848281
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1765848284}
+  - component: {fileID: 1765848283}
+  - component: {fileID: 1765848282}
+  - component: {fileID: 1765848285}
+  m_Layer: 0
+  m_Name: ImageTarget_C
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1765848282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1765848281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c8f07ad342f79f4c9b8ef5300e73fd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ARKimia.Tracking.ElementTargetHandler
+  elementData: {fileID: 11400000, guid: aa93b77820d5642438a13a6e7fc40e83, type: 2}
+  allowExtendedTracking: 0
+  lostDebounceSeconds: 0.5
+  visualLostGraceSeconds: 0.35
+  spawnPlaceholderIfNoPrefab: 1
+  modelLocalOffset: {x: 0, y: 0.045, z: 0}
+  placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+--- !u!114 &1765848283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1765848281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1631628248, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetBehaviour
+  PreviewVisible: 1
+  RuntimeOcclusion: 0
+  RuntimeCollider: 0
+  mTrackableName: c
+  mInitializedInEditor: 1
+  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mAspectRatio: 1.5
+  mImageTargetType: 0
+  mWidth: 0.1
+  mHeight: 0.15
+  mRuntimeTexture: {fileID: 0}
+  mMotionHint: 1
+  mTrackingOptimization: 0
+  mTrackingOptimizationNeedsUpgrade: 1
+  mPreview: {fileID: 1765848285}
+--- !u!4 &1765848284
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1765848281}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.35, y: 0, z: -0.22}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1765848285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1765848281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
+  mObserverBehaviour: {fileID: 1765848283}
+  mHiddenRoot: {fileID: 0}
+  mTargetName: c
+  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mCastedBehaviour: {fileID: 1765848283}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
 --- !u!1 &2099225989
@@ -803,14 +1397,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: Marker_Cl
+  mTrackableName: cl
   mInitializedInEditor: 1
-  mDataSetPath: 
-  mAspectRatio: 1
-  mImageTargetType: 3
+  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mAspectRatio: 1.5
+  mImageTargetType: 0
   mWidth: 0.1
-  mHeight: 0.1
-  mRuntimeTexture: {fileID: 2800000, guid: 5a498c1072a4fb745b79880bc1734cee, type: 3}
+  mHeight: 0.15
+  mRuntimeTexture: {fileID: 0}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
@@ -844,8 +1438,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
   mObserverBehaviour: {fileID: 2099225992}
   mHiddenRoot: {fileID: 0}
-  mTargetName: Marker_Cl
-  mDatasetName: 
+  mTargetName: cl
+  mDatasetName: Vuforia/ARKimiaDatabase.xml
   mCastedBehaviour: {fileID: 2099225992}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
@@ -1031,7 +1625,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_MaxRayIntersections: 0
---- !u!1001 &4834646416595438239
+--- !u!1001 &6903731594816380690
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -1141,4 +1735,10 @@ SceneRoots:
   - {fileID: 454528065}
   - {fileID: 2099225993}
   - {fileID: 430159770}
-  - {fileID: 4834646416595438239}
+  - {fileID: 1765848284}
+  - {fileID: 1359456143}
+  - {fileID: 1083225306}
+  - {fileID: 1091722968}
+  - {fileID: 1125084678}
+  - {fileID: 1424534983}
+  - {fileID: 6903731594816380690}

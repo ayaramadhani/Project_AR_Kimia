@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d591c011e6487504fafffe9a3e1382e9, type: 3}
+  m_Name: NH3
+  m_EditorClassIdentifier: Assembly-CSharp::ARKimia.Data.CompoundSO
+  compoundId: NH3
+  compoundName: Amonia
+  chemicalFormula: NH3
+  ingredients:
+  - element: {fileID: 11400000, guid: b002accfeaca7f240ab167391e376e87, type: 2}
+    quantity: 1
+  - element: {fileID: 11400000, guid: 415c4befdbbc3534b9b13545f60d3873, type: 2}
+    quantity: 3
+  moleculeModelPrefab: {fileID: 4645221013153963538, guid: 7405de96affb70841a9bd3d036172ce3, type: 3}
+  icon: {fileID: 0}
+  description: Senyawa kimia yang tersusun dari satu atom nitrogen dan tiga atom
+    hidrogen. Amonia merupakan gas tidak berwarna dengan bau menyengat dan mudah
+    larut dalam air.
+  applications: Digunakan sebagai bahan baku pembuatan pupuk, produksi asam nitrat,
+    bahan pendingin pada sistem refrigerasi industri, serta bahan baku berbagai produk
+    industri kimia.

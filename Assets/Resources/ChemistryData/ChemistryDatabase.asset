@@ -25,9 +25,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6a4fdad8d3907d14ca85d49b09cf6175, type: 2}
   compounds:
   - {fileID: 11400000, guid: 2f7efcc38dc76384489e2148cc2d61f0, type: 2}
-  - {fileID: 11400000, guid: 6bd0aeb8554e6d7498679f0118753dbb, type: 2}
+  - {fileID: 11400000, guid: 830cf063b4e50e94aa215793f9a966f1, type: 2}
   - {fileID: 11400000, guid: 252888492650f2e40a6322e0e32f1456, type: 2}
-  - {fileID: 11400000, guid: c71656dc42bcf2b4b93c699d85c970ea, type: 2}
+  - {fileID: 11400000, guid: e80ea1fb1cbb0b14bbe9408e14f467a2, type: 2}
   - {fileID: 11400000, guid: 5b56a33ac93e4684cb6decd710d5244f, type: 2}
   placeholderAtomMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
   logoUnsurFont: {fileID: 12800000, guid: 6956749f23e578346896d24e700e93be, type: 3}

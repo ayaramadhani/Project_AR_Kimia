@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d591c011e6487504fafffe9a3e1382e9, type: 3}
   m_Name: H2O
   m_EditorClassIdentifier: Assembly-CSharp::ARKimia.Data.CompoundSO
-  compoundId: comp_h2o
+  compoundId: H2O
   compoundName: Air
   chemicalFormula: H2O
   ingredients:
@@ -20,7 +20,7 @@ MonoBehaviour:
     quantity: 2
   - element: {fileID: 11400000, guid: 7cf2683f856616c45a106f2cd0f2850b, type: 2}
     quantity: 1
-  moleculeModelPrefab: {fileID: 0}
+  moleculeModelPrefab: {fileID: 5036225180406677623, guid: 2e32dc5967f0da84fa3299a9fe432509, type: 3}
   icon: {fileID: 0}
   description: Senyawa anorganik transparan, tidak berbau, dan tidak berasa yang
     merupakan cairan esensial bagi kehidupan.

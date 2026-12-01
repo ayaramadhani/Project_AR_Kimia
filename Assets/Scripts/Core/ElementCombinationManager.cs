@@ -1034,6 +1034,13 @@ namespace ARKimia.Gameplay
             if (compound == null)
                 return null;
 
+            if (compound.MoleculeModelPrefab != null)
+            {
+                GameObject instance = Instantiate(compound.MoleculeModelPrefab);
+                instance.name = $"Molecule_{compound.CompoundId}";
+                return instance;
+            }
+
             return BuildPlaceholderMolecule(compound, null, Vector3.zero, Quaternion.identity);
         }
 
@@ -1282,6 +1289,24 @@ namespace ARKimia.Gameplay
             {
                 OnElementQuantityChanged?.Invoke(element, nextTotal);
             }
+        }
+
+        public void RemoveOneManualQuantity(ElementSO element)
+        {
+            if (element == null || IsReactionLocked)
+                return;
+
+            int extra = GetManualExtra(element);
+            if (extra <= 0)
+                return;
+
+            extra--;
+            if (extra == 0)
+                manualExtras.Remove(element);
+            else
+                manualExtras[element] = extra;
+
+            RecalculateElementQuantity(element, forceNotify: true);
         }
     }
 }

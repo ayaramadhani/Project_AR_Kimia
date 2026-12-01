@@ -142,7 +142,7 @@ namespace ARKimia.Tracking
                 ? Mathf.Min(visualLostGraceSeconds, lostDebounceSeconds)
                 : visualLostGraceSeconds;
 
-            if (grace <= 0f || !isActiveAndEnabled)
+            if (grace <= 0f || !isActiveAndEnabled || !gameObject.activeInHierarchy)
             {
                 CancelVisualLostGrace();
                 RefreshVisualVisibility();
@@ -152,7 +152,7 @@ namespace ARKimia.Tracking
                 visualLostCoroutine = StartCoroutine(VisualLostGraceRoutine(grace));
             }
 
-            if (lostDebounceSeconds <= 0f || !isActiveAndEnabled)
+            if (lostDebounceSeconds <= 0f || !isActiveAndEnabled || !gameObject.activeInHierarchy)
             {
                 CompleteTargetLost();
             }
@@ -258,6 +258,29 @@ namespace ARKimia.Tracking
                 return;
 
             visualRoot = BuildBohrVisual(elementData, transform, modelLocalOffset, placeholderBaseMaterial, spawnPlaceholderIfNoPrefab);
+            SetupVisualDraggable(visualRoot);
+        }
+
+        private static void SetupVisualDraggable(GameObject root)
+        {
+            if (root == null)
+                return;
+
+            if (root.GetComponent<Collider>() == null && root.GetComponentInChildren<Collider>() == null)
+            {
+                SphereCollider dragCollider = root.AddComponent<SphereCollider>();
+                dragCollider.radius = 0.07f;
+                dragCollider.isTrigger = false;
+            }
+
+            ARDraggable3D draggable = root.GetComponent<ARDraggable3D>();
+            if (draggable == null)
+            {
+                draggable = root.AddComponent<ARDraggable3D>();
+            }
+
+            // Capture offset origin after modelLocalOffset is applied so panel-drop snaps back to marker center.
+            draggable.CaptureInitialLocalPosition();
         }
 
         public static GameObject BuildBohrVisual(
