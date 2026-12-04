@@ -24,6 +24,11 @@ public class ARDraggable3D : MonoBehaviour,
     private Vector3 initialLocalPosition;
     private bool hasInitialLocalPosition;
     private bool isMarkerOwned;
+    private ElementSO elementData;
+
+    public bool IsDragging { get; private set; }
+    public bool HasDragOffset { get; private set; }
+    public Vector3 DragWorldPosition { get; private set; }
 
     // Identitas elemen untuk objek virtual
     private ElementSO elementData;
@@ -35,6 +40,11 @@ public class ARDraggable3D : MonoBehaviour,
     private void Awake()
     {
         CacheOwnershipAndOrigin();
+    }
+
+    private void OnDisable()
+    {
+        IsDragging = false;
     }
 
     private void CacheOwnershipAndOrigin()
@@ -54,10 +64,26 @@ public class ARDraggable3D : MonoBehaviour,
         elementData = element;
     }
 
+    public void CaptureInitialLocalPosition()
+    {
+        initialLocalPosition = transform.localPosition;
+        hasInitialLocalPosition = true;
+        isMarkerOwned = GetComponentInParent<ARKimia.Tracking.ElementTargetHandler>() != null;
+    }
+
+    public void SetElementData(ElementSO element)
+    {
+        elementData = element;
+    }
+
     public void ResetToInitialLocalPosition()
     {
-        if (hasInitialLocalPosition)
-            transform.localPosition = initialLocalPosition;
+        HasDragOffset = false;
+        IsDragging = false;
+        if (!hasInitialLocalPosition)
+            return;
+
+        transform.localPosition = initialLocalPosition;
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -79,6 +105,9 @@ public class ARDraggable3D : MonoBehaviour,
             grabOffset = transform.position - ray.GetPoint(enter);
         else
             grabOffset = Vector3.zero;
+
+        IsDragging = true;
+        DragWorldPosition = transform.position;
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -89,7 +118,11 @@ public class ARDraggable3D : MonoBehaviour,
         Ray ray = cam.ScreenPointToRay(eventData.position);
 
         if (dragPlane.Raycast(ray, out float enter))
-            transform.position = ray.GetPoint(enter) + grabOffset;
+        {
+            Vector3 nextPos = ray.GetPoint(enter) + grabOffset;
+            DragWorldPosition = nextPos;
+            transform.position = nextPos;
+        }
 
         if (ARDropZone.Instance != null)
         {
@@ -101,21 +134,47 @@ public class ARDraggable3D : MonoBehaviour,
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        IsDragging = false;
         var zone = ARDropZone.Instance;
-        if (zone == null) return;
+        if (zone == null)
+        {
+            HasDragOffset = true;
+            return;
+        }
 
         zone.SetHighlight(false);
 
         if (!zone.Contains(eventData.position))
+        {
+            HasDragOffset = true;
             return;
+        }
 
         onDroppedOnPanel?.Invoke(gameObject);
 
-        // Model dari marker hanya dikembalikan ke posisi awal.
         if (isMarkerOwned)
         {
             ResetToInitialLocalPosition();
             return;
+        }
+
+        DropVisualSpawner spawner = FindAnyObjectByType<DropVisualSpawner>();
+        if (spawner != null && spawner.RemoveSpawnedVisual(gameObject, out ElementSO droppedElement))
+        {
+            if (ElementCombinationManager.Instance != null)
+            {
+                ElementCombinationManager.Instance.RemoveOneManualQuantity(droppedElement);
+            }
+            return;
+        }
+
+        if (destroyOnDrop)
+        {
+            if (ElementCombinationManager.Instance != null && elementData != null)
+            {
+                ElementCombinationManager.Instance.RemoveOneManualQuantity(elementData);
+            }
+            Destroy(gameObject);
         }
 
         // Model virtual harus dihapus dan kuantitasnya dikurangi.

@@ -63,7 +63,6 @@ public class DropVisualSpawner : MonoBehaviour
         list.Add(go);
 
         ARDraggable3D draggable = go.GetComponent<ARDraggable3D>();
-
         if (draggable != null)
         {
             draggable.SetElementData(e);
@@ -77,7 +76,8 @@ public class DropVisualSpawner : MonoBehaviour
         if (c.MoleculeModelPrefab != null)
         {
             go = Instantiate(c.MoleculeModelPrefab);
-            if (go.GetComponent<ProceduralRotator>() == null)
+            if (go.GetComponentInChildren<AtomAnimator>(true) == null &&
+                go.GetComponent<ProceduralRotator>() == null)
             {
                 var rot = go.AddComponent<ProceduralRotator>();
                 rot.Configure(Vector3.up, 42f, true);
@@ -206,24 +206,24 @@ public class DropVisualSpawner : MonoBehaviour
     }
 
     public bool RemoveSpawnedVisual(GameObject go, out ElementSO element)
-{
-    element = null;
-
-    if (go == null)
-        return false;
-
-    foreach (var pair in spawnedByElement)
     {
-        if (pair.Value.Contains(go))
-        {
-            element = pair.Key;
-            pair.Value.Remove(go);
-            spawned.Remove(go);
-            Destroy(go);
-            return true;
-        }
-    }
+        element = null;
+        if (go == null)
+            return false;
 
-    return false;
-}
+        foreach (var pair in spawnedByElement)
+        {
+            if (pair.Value.Contains(go))
+            {
+                element = pair.Key;
+                pair.Value.Remove(go);
+                spawned.Remove(go);
+                if (Application.isPlaying) Destroy(go);
+                else DestroyImmediate(go);
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

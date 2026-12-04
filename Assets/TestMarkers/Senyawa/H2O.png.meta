@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/TestMarkers/Senyawa/H2O.png.meta
 guid: b8d4f9031503b204fa4af86ff5c70a0c
+========
+guid: 4a3a1407ba274254eb8fbbe17f0ceeee
+>>>>>>>> teo-ar-kimia:Assets/TestMarkers/Unsur/Cl.png.meta
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}

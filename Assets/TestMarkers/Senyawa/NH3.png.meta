@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/TestMarkers/Senyawa/NH3.png.meta
 guid: 34d4ab5490cabd84ebccaa58ac16c506
+========
+guid: db173943abee4834195dc30913fded92
+>>>>>>>> teo-ar-kimia:Assets/TestMarkers/Unsur/Fe.png.meta
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}

@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/TestMarkers/Senyawa/CO2.png.meta
 guid: cc4c64de042581542a6d93e702b6e49a
+========
+guid: 42cdd5d3e7ad6724ba967b55254e46a1
+>>>>>>>> teo-ar-kimia:Assets/TestMarkers/Unsur/Ca.png.meta
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}

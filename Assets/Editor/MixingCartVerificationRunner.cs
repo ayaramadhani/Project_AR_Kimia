@@ -665,6 +665,160 @@ namespace ARKimia.EditorTools
             continueRt.GetWorldCorners(btnCorners);
             Assert(popupDescTxt.verticalOverflow == VerticalWrapMode.Truncate && descCorners[0].y >= btnCorners[1].y - 0.1f,
                 $"Case 17f failed: DiscoveryPopup description (bottom={descCorners[0].y:F2}) overlaps ContinueButton (top={btnCorners[1].y:F2}).");
+
+            // 18. 5 Animated 3D Compound Prefabs, 10 Vuforia ImageTargets, RemoveOneManualQuantity, and CH4/NH3 Encyclopedia
+            string[] expectedFormulas = { "H2O", "CO2", "NaCl", "CH4", "NH3" };
+            Assert(db.Compounds.Count == expectedFormulas.Length,
+                $"Case 18a failed: Expected {expectedFormulas.Length} compounds in ChemistryDatabase, got {db.Compounds.Count}.");
+
+            for (int f = 0; f < expectedFormulas.Length; f++)
+            {
+                string formula = expectedFormulas[f];
+                CompoundSO comp = db.GetCompoundByFormula(formula);
+                Assert(comp != null && comp.MoleculeModelPrefab != null,
+                    $"Case 18a failed: Compound {formula} or its MoleculeModelPrefab is missing.");
+                Assert(comp.MoleculeModelPrefab.name == $"Prefab_Senyawa_{formula}",
+                    $"Case 18a failed: Expected prefab Prefab_Senyawa_{formula}, got {comp.MoleculeModelPrefab.name}.");
+
+                GameObject instance = UnityEngine.Object.Instantiate(comp.MoleculeModelPrefab);
+                try
+                {
+                    Assert(instance.GetComponent<AtomAnimator>() == null,
+                        $"Case 18b failed: Compound root {instance.name} must not have AtomAnimator.");
+                    Assert(instance.transform.localScale == Vector3.one,
+                        $"Case 18b failed: Compound root {instance.name} localScale must be Vector3.one.");
+
+                    Collider[] cols = instance.GetComponentsInChildren<Collider>(true);
+                    Assert(cols.Length == 1 && cols[0] is SphereCollider && cols[0].gameObject == instance && instance.GetComponent<ARDraggable3D>() != null,
+                        $"Case 18b failed: Compound {instance.name} must have single root SphereCollider + ARDraggable3D and zero child colliders.");
+
+                    MeshFilter[] filters = instance.GetComponentsInChildren<MeshFilter>(true);
+                    bool hasBounds = false;
+                    Bounds bounds = default;
+                    for (int i = 0; i < filters.Length; i++)
+                    {
+                        if (filters[i] == null || filters[i].sharedMesh == null) continue;
+                        Vector3[] verts = filters[i].sharedMesh.vertices;
+                        for (int v = 0; v < verts.Length; v++)
+                        {
+                            Vector3 wp = filters[i].transform.TransformPoint(verts[v]);
+                            if (!hasBounds) { bounds = new Bounds(wp, Vector3.zero); hasBounds = true; }
+                            else bounds.Encapsulate(wp);
+                        }
+                    }
+                    float maxR = 0f;
+                    for (int i = 0; i < filters.Length; i++)
+                    {
+                        if (filters[i] == null || filters[i].sharedMesh == null) continue;
+                        Vector3[] verts = filters[i].sharedMesh.vertices;
+                        for (int v = 0; v < verts.Length; v++)
+                        {
+                            float d = Vector3.Distance(filters[i].transform.TransformPoint(verts[v]), bounds.center);
+                            if (d > maxR) maxR = d;
+                        }
+                    }
+                    Assert(hasBounds && bounds.center.magnitude <= 0.005f && maxR >= 0.045f && maxR <= 0.065f,
+                        $"Case 18e failed: {formula} bounds out of range (centerErr={bounds.center.magnitude:F5}m, maxR={maxR:F4}m).");
+
+                    Transform animContainer = instance.transform.Find("Wadah_Animasi_Senyawa");
+                    Assert(animContainer != null && animContainer.localPosition == Vector3.zero,
+                        $"Case 18c failed: Wadah_Animasi_Senyawa missing or offset on {formula}.");
+                    AtomAnimator containerAnim = animContainer.GetComponent<AtomAnimator>();
+                    Assert(containerAnim != null && !containerAnim.gunakanSumbuLokal,
+                        $"Case 18c failed: Wadah_Animasi_Senyawa must have AtomAnimator with gunakanSumbuLokal=false on {formula}.");
+
+                    Transform modelPivot = animContainer.Find($"{formula}_Model");
+                    Assert(modelPivot != null && modelPivot.localPosition == Vector3.zero,
+                        $"Case 18c failed: {formula}_Model missing or offset under Wadah_Animasi_Senyawa.");
+                    AtomAnimator modelAnim = modelPivot.GetComponent<AtomAnimator>();
+                    Assert(modelAnim != null && modelAnim.gunakanSumbuLokal,
+                        $"Case 18c failed: {formula}_Model must have AtomAnimator with gunakanSumbuLokal=true on {formula}.");
+
+                    Quaternion beforeContainer = animContainer.rotation;
+                    animContainer.Rotate(containerAnim.kecepatanPutar * 0.25f, Space.World);
+                    Assert(Quaternion.Angle(beforeContainer, animContainer.rotation) > 1f,
+                        $"Case 18c failed: World-space rotation on Wadah_Animasi_Senyawa did not rotate {formula}.");
+
+                    Quaternion beforeModel = modelPivot.localRotation;
+                    modelPivot.Rotate(modelAnim.kecepatanPutar * 0.25f, Space.Self);
+                    Assert(Quaternion.Angle(beforeModel, modelPivot.localRotation) > 1f,
+                        $"Case 18c failed: Self-axis rotation on {formula}_Model did not rotate {formula}.");
+
+                    MeshRenderer[] renderers = instance.GetComponentsInChildren<MeshRenderer>(true);
+                    Assert(renderers.Length >= 1, $"Case 18d failed: Expected >= 1 MeshRenderer on {formula}.");
+                    for (int r = 0; r < renderers.Length; r++)
+                    {
+                        Assert(renderers[r].shadowCastingMode == UnityEngine.Rendering.ShadowCastingMode.Off && !renderers[r].receiveShadows,
+                            $"Case 18d failed: Shadows must be disabled on {formula}/{renderers[r].name}.");
+                        Material[] mats = renderers[r].sharedMaterials;
+                        for (int m = 0; m < mats.Length; m++)
+                        {
+                            Assert(mats[m] != null && mats[m].shader != null && mats[m].shader.name != "Hidden/InternalErrorShader",
+                                $"Case 18d failed: Broken/error material on {formula}/{renderers[r].name}.");
+                        }
+                    }
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(instance);
+                }
+            }
+
+            string[] expectedTargets = { "H", "O", "C", "N", "Na", "Cl", "S", "Mg", "Ca", "Fe" };
+            for (int t = 0; t < expectedTargets.Length; t++)
+            {
+                string sym = expectedTargets[t];
+                GameObject targetGo = GameObject.Find($"ImageTarget_{sym}");
+                Assert(targetGo != null, $"Case 18f failed: ImageTarget_{sym} missing in ARScene.");
+                var handler = targetGo.GetComponent<ARKimia.Tracking.ElementTargetHandler>();
+                Assert(handler != null && handler.ElementData != null && handler.ElementData.Symbol == sym,
+                    $"Case 18f failed: ElementTargetHandler mismatch on ImageTarget_{sym}.");
+                var itb = targetGo.GetComponent<Vuforia.ImageTargetBehaviour>();
+                Assert(itb != null, $"Case 18f failed: ImageTargetBehaviour missing on ImageTarget_{sym}.");
+                var itbSo = new SerializedObject(itb);
+                SerializedProperty typeProp = itbSo.FindProperty("mImageTargetType");
+                Texture2D runtimeTex = itbSo.FindProperty("mRuntimeTexture").objectReferenceValue as Texture2D;
+                string expectedTexPath = $"Assets/TestMarkers/Unsur/{sym}.png";
+                var texImporter = AssetImporter.GetAtPath(expectedTexPath) as TextureImporter;
+                Assert(typeProp != null && typeProp.intValue == 3 &&
+                       runtimeTex != null && AssetDatabase.GetAssetPath(runtimeTex) == expectedTexPath &&
+                       texImporter != null && texImporter.isReadable && texImporter.npotScale == TextureImporterNPOTScale.None &&
+                       string.IsNullOrEmpty(itbSo.FindProperty("mDataSetPath").stringValue) &&
+                       itbSo.FindProperty("mTrackableName").stringValue == $"Marker_{sym}" &&
+                       Mathf.Approximately(itbSo.FindProperty("mWidth").floatValue, 0.1f) &&
+                       Mathf.Approximately(itbSo.FindProperty("mHeight").floatValue, 0.15f) &&
+                       Mathf.Approximately(itbSo.FindProperty("mAspectRatio").floatValue, 1.5f),
+                    $"Case 18f failed: Vuforia From-Image config mismatch on ImageTarget_{sym}.");
+            }
+
+            manager.ResetCart();
+            Assert(manager.TryAddFromQuickDrop(elemO) && manager.GetQuantity(elemO) == 1,
+                "Case 18g failed: Could not add manual quantity for O.");
+            manager.RemoveOneManualQuantity(elemO);
+            Assert(manager.GetQuantity(elemO) == 0 && !frame52.activeSelf,
+                "Case 18g failed: RemoveOneManualQuantity must decrement O back to 0 and hide panel.");
+
+            CompoundSO compCh4 = db.GetCompoundByFormula("CH4");
+            CompoundSO compNh3 = db.GetCompoundByFormula("NH3");
+            manager.RegisterCompoundDiscovery(compCh4);
+            manager.RegisterCompoundDiscovery(compNh3);
+            bookUi.Open(EncyclopediaBookUI.BookTab.Index);
+            EncyclopediaBookSlotUI slotCh4 = null;
+            EncyclopediaBookSlotUI slotNh3 = null;
+            for (int i = 0; i < bookUi.SpawnedSlots.Count; i++)
+            {
+                if (bookUi.SpawnedSlots[i].EntryKey == "CH4") slotCh4 = bookUi.SpawnedSlots[i];
+                if (bookUi.SpawnedSlots[i].EntryKey == "NH3") slotNh3 = bookUi.SpawnedSlots[i];
+            }
+            Assert(slotCh4 != null && slotCh4.IsUnlocked && slotNh3 != null && slotNh3.IsUnlocked,
+                "Case 18h failed: CH4 and NH3 slots must exist and unlock on discovery.");
+            slotCh4.SlotButton.onClick.Invoke();
+            Assert(bookUi.RightDetailRoot.activeSelf && bookUi.RightDetailTitleText.text == "Metana" && !string.IsNullOrEmpty(bookUi.RightDetailBodyText.text),
+                "Case 18h failed: Clicking CH4 must show Metana encyclopedia entry.");
+            slotNh3.SlotButton.onClick.Invoke();
+            Assert(bookUi.RightDetailRoot.activeSelf && bookUi.RightDetailTitleText.text == "Amonia" && !string.IsNullOrEmpty(bookUi.RightDetailBodyText.text),
+                "Case 18h failed: Clicking NH3 must show Amonia encyclopedia entry.");
+            bookUi.Close();
         }
 
         private static void Assert(bool condition, string message)
