@@ -363,6 +363,16 @@ MonoBehaviour:
   spawnPlaceholderIfNoPrefab: 1
   modelLocalOffset: {x: 0, y: 0.045, z: 0}
   placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+  enablePoseSmoothing: 1
+  positionDeadzone: 0.0025
+  rotationDeadzoneDegrees: 2
+  minSmoothSpeed: 4
+  maxSmoothSpeed: 20
+  referenceDistance: 0.3
+  maxDistanceScale: 5
+  depthDeadzoneMultiplier: 2.5
+  preFilterPosSpeed: 10
+  preFilterRotSpeed: 5.5
 --- !u!114 &454528064
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -378,14 +388,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: na
+  mTrackableName: Marker_Na
   mInitializedInEditor: 1
-  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mDataSetPath: 
   mAspectRatio: 1.5
-  mImageTargetType: 0
+  mImageTargetType: 3
   mWidth: 0.1
   mHeight: 0.15
-  mRuntimeTexture: {fileID: 0}
+  mRuntimeTexture: {fileID: 2800000, guid: 3724e6df17534974d99b10c6d43630a9, type: 3}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
@@ -419,8 +429,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
   mObserverBehaviour: {fileID: 454528064}
   mHiddenRoot: {fileID: 0}
-  mTargetName: na
-  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mTargetName: Marker_Na
+  mDatasetName: 
   mCastedBehaviour: {fileID: 454528064}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
@@ -462,6 +472,16 @@ MonoBehaviour:
   spawnPlaceholderIfNoPrefab: 1
   modelLocalOffset: {x: 0, y: 0.045, z: 0}
   placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+  enablePoseSmoothing: 1
+  positionDeadzone: 0.0025
+  rotationDeadzoneDegrees: 2
+  minSmoothSpeed: 4
+  maxSmoothSpeed: 20
+  referenceDistance: 0.3
+  maxDistanceScale: 5
+  depthDeadzoneMultiplier: 2.5
+  preFilterPosSpeed: 10
+  preFilterRotSpeed: 5.5
 --- !u!114 &676717831
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -477,14 +497,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: o
+  mTrackableName: Marker_O
   mInitializedInEditor: 1
-  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mDataSetPath: 
   mAspectRatio: 1.5
-  mImageTargetType: 0
+  mImageTargetType: 3
   mWidth: 0.1
   mHeight: 0.15
-  mRuntimeTexture: {fileID: 0}
+  mRuntimeTexture: {fileID: 2800000, guid: 47a9e7d53f79a5f409c8a7580d9268e2, type: 3}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
@@ -518,8 +538,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
   mObserverBehaviour: {fileID: 676717831}
   mHiddenRoot: {fileID: 0}
-  mTargetName: o
-  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mTargetName: Marker_O
+  mDatasetName: 
   mCastedBehaviour: {fileID: 676717831}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
@@ -689,6 +709,16 @@ MonoBehaviour:
   spawnPlaceholderIfNoPrefab: 1
   modelLocalOffset: {x: 0, y: 0.045, z: 0}
   placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+  enablePoseSmoothing: 1
+  positionDeadzone: 0.0025
+  rotationDeadzoneDegrees: 2
+  minSmoothSpeed: 4
+  maxSmoothSpeed: 20
+  referenceDistance: 0.3
+  maxDistanceScale: 5
+  depthDeadzoneMultiplier: 2.5
+  preFilterPosSpeed: 10
+  preFilterRotSpeed: 5.5
 --- !u!114 &1083225305
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -704,14 +734,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: s
+  mTrackableName: Marker_S
   mInitializedInEditor: 1
-  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mDataSetPath: 
   mAspectRatio: 1.5
-  mImageTargetType: 0
+  mImageTargetType: 3
   mWidth: 0.1
   mHeight: 0.15
-  mRuntimeTexture: {fileID: 0}
+  mRuntimeTexture: {fileID: 2800000, guid: f04a7e19b052ab2479319aa09548e02a, type: 3}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 1
@@ -745,8 +775,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
   mObserverBehaviour: {fileID: 1083225305}
   mHiddenRoot: {fileID: 0}
-  mTargetName: s
-  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mTargetName: Marker_S
+  mDatasetName: 
   mCastedBehaviour: {fileID: 1083225305}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
@@ -788,6 +818,16 @@ MonoBehaviour:
   spawnPlaceholderIfNoPrefab: 1
   modelLocalOffset: {x: 0, y: 0.045, z: 0}
   placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+  enablePoseSmoothing: 1
+  positionDeadzone: 0.0025
+  rotationDeadzoneDegrees: 2
+  minSmoothSpeed: 4
+  maxSmoothSpeed: 20
+  referenceDistance: 0.3
+  maxDistanceScale: 5
+  depthDeadzoneMultiplier: 2.5
+  preFilterPosSpeed: 10
+  preFilterRotSpeed: 5.5
 --- !u!114 &1091722967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -803,14 +843,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: mg
+  mTrackableName: Marker_Mg
   mInitializedInEditor: 1
-  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mDataSetPath: 
   mAspectRatio: 1.5
-  mImageTargetType: 0
+  mImageTargetType: 3
   mWidth: 0.1
   mHeight: 0.15
-  mRuntimeTexture: {fileID: 0}
+  mRuntimeTexture: {fileID: 2800000, guid: 2bf899d81e0bcf946b4feeadb6b1e243, type: 3}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 1
@@ -844,8 +884,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
   mObserverBehaviour: {fileID: 1091722967}
   mHiddenRoot: {fileID: 0}
-  mTargetName: mg
-  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mTargetName: Marker_Mg
+  mDatasetName: 
   mCastedBehaviour: {fileID: 1091722967}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
@@ -887,6 +927,16 @@ MonoBehaviour:
   spawnPlaceholderIfNoPrefab: 1
   modelLocalOffset: {x: 0, y: 0.045, z: 0}
   placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+  enablePoseSmoothing: 1
+  positionDeadzone: 0.0025
+  rotationDeadzoneDegrees: 2
+  minSmoothSpeed: 4
+  maxSmoothSpeed: 20
+  referenceDistance: 0.3
+  maxDistanceScale: 5
+  depthDeadzoneMultiplier: 2.5
+  preFilterPosSpeed: 10
+  preFilterRotSpeed: 5.5
 --- !u!114 &1125084677
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -902,14 +952,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: ca
+  mTrackableName: Marker_Ca
   mInitializedInEditor: 1
-  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mDataSetPath: 
   mAspectRatio: 1.5
-  mImageTargetType: 0
+  mImageTargetType: 3
   mWidth: 0.1
   mHeight: 0.15
-  mRuntimeTexture: {fileID: 0}
+  mRuntimeTexture: {fileID: 2800000, guid: 42cdd5d3e7ad6724ba967b55254e46a1, type: 3}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 1
@@ -943,8 +993,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
   mObserverBehaviour: {fileID: 1125084677}
   mHiddenRoot: {fileID: 0}
-  mTargetName: ca
-  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mTargetName: Marker_Ca
+  mDatasetName: 
   mCastedBehaviour: {fileID: 1125084677}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
@@ -986,6 +1036,16 @@ MonoBehaviour:
   spawnPlaceholderIfNoPrefab: 1
   modelLocalOffset: {x: 0, y: 0.045, z: 0}
   placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+  enablePoseSmoothing: 1
+  positionDeadzone: 0.0025
+  rotationDeadzoneDegrees: 2
+  minSmoothSpeed: 4
+  maxSmoothSpeed: 20
+  referenceDistance: 0.3
+  maxDistanceScale: 5
+  depthDeadzoneMultiplier: 2.5
+  preFilterPosSpeed: 10
+  preFilterRotSpeed: 5.5
 --- !u!114 &1137327864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1001,14 +1061,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: h
+  mTrackableName: Marker_H
   mInitializedInEditor: 1
-  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mDataSetPath: 
   mAspectRatio: 1.5
-  mImageTargetType: 0
+  mImageTargetType: 3
   mWidth: 0.1
   mHeight: 0.15
-  mRuntimeTexture: {fileID: 0}
+  mRuntimeTexture: {fileID: 2800000, guid: aafd05a637c0d084c93ab09bcbf0c1f6, type: 3}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
@@ -1042,8 +1102,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
   mObserverBehaviour: {fileID: 1137327864}
   mHiddenRoot: {fileID: 0}
-  mTargetName: h
-  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mTargetName: Marker_H
+  mDatasetName: 
   mCastedBehaviour: {fileID: 1137327864}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
@@ -1085,6 +1145,16 @@ MonoBehaviour:
   spawnPlaceholderIfNoPrefab: 1
   modelLocalOffset: {x: 0, y: 0.045, z: 0}
   placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+  enablePoseSmoothing: 1
+  positionDeadzone: 0.0025
+  rotationDeadzoneDegrees: 2
+  minSmoothSpeed: 4
+  maxSmoothSpeed: 20
+  referenceDistance: 0.3
+  maxDistanceScale: 5
+  depthDeadzoneMultiplier: 2.5
+  preFilterPosSpeed: 10
+  preFilterRotSpeed: 5.5
 --- !u!114 &1359456142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1100,14 +1170,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: n
+  mTrackableName: Marker_N
   mInitializedInEditor: 1
-  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mDataSetPath: 
   mAspectRatio: 1.5
-  mImageTargetType: 0
+  mImageTargetType: 3
   mWidth: 0.1
   mHeight: 0.15
-  mRuntimeTexture: {fileID: 0}
+  mRuntimeTexture: {fileID: 2800000, guid: 3c7631a238cf5bc46bc4577050fc2bda, type: 3}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 1
@@ -1141,8 +1211,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
   mObserverBehaviour: {fileID: 1359456142}
   mHiddenRoot: {fileID: 0}
-  mTargetName: n
-  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mTargetName: Marker_N
+  mDatasetName: 
   mCastedBehaviour: {fileID: 1359456142}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
@@ -1184,6 +1254,16 @@ MonoBehaviour:
   spawnPlaceholderIfNoPrefab: 1
   modelLocalOffset: {x: 0, y: 0.045, z: 0}
   placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+  enablePoseSmoothing: 1
+  positionDeadzone: 0.0025
+  rotationDeadzoneDegrees: 2
+  minSmoothSpeed: 4
+  maxSmoothSpeed: 20
+  referenceDistance: 0.3
+  maxDistanceScale: 5
+  depthDeadzoneMultiplier: 2.5
+  preFilterPosSpeed: 10
+  preFilterRotSpeed: 5.5
 --- !u!114 &1424534982
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1199,14 +1279,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: fe
+  mTrackableName: Marker_Fe
   mInitializedInEditor: 1
-  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mDataSetPath: 
   mAspectRatio: 1.5
-  mImageTargetType: 0
+  mImageTargetType: 3
   mWidth: 0.1
   mHeight: 0.15
-  mRuntimeTexture: {fileID: 0}
+  mRuntimeTexture: {fileID: 2800000, guid: db173943abee4834195dc30913fded92, type: 3}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 1
@@ -1240,8 +1320,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
   mObserverBehaviour: {fileID: 1424534982}
   mHiddenRoot: {fileID: 0}
-  mTargetName: fe
-  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mTargetName: Marker_Fe
+  mDatasetName: 
   mCastedBehaviour: {fileID: 1424534982}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
@@ -1283,6 +1363,16 @@ MonoBehaviour:
   spawnPlaceholderIfNoPrefab: 1
   modelLocalOffset: {x: 0, y: 0.045, z: 0}
   placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+  enablePoseSmoothing: 1
+  positionDeadzone: 0.0025
+  rotationDeadzoneDegrees: 2
+  minSmoothSpeed: 4
+  maxSmoothSpeed: 20
+  referenceDistance: 0.3
+  maxDistanceScale: 5
+  depthDeadzoneMultiplier: 2.5
+  preFilterPosSpeed: 10
+  preFilterRotSpeed: 5.5
 --- !u!114 &1765848283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1298,14 +1388,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: c
+  mTrackableName: Marker_C
   mInitializedInEditor: 1
-  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mDataSetPath: 
   mAspectRatio: 1.5
-  mImageTargetType: 0
+  mImageTargetType: 3
   mWidth: 0.1
   mHeight: 0.15
-  mRuntimeTexture: {fileID: 0}
+  mRuntimeTexture: {fileID: 2800000, guid: 08aa0649c32d05d4395b839cfa2a34d5, type: 3}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 1
@@ -1339,8 +1429,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
   mObserverBehaviour: {fileID: 1765848283}
   mHiddenRoot: {fileID: 0}
-  mTargetName: c
-  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mTargetName: Marker_C
+  mDatasetName: 
   mCastedBehaviour: {fileID: 1765848283}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
@@ -1382,6 +1472,16 @@ MonoBehaviour:
   spawnPlaceholderIfNoPrefab: 1
   modelLocalOffset: {x: 0, y: 0.045, z: 0}
   placeholderBaseMaterial: {fileID: 2100000, guid: f6cbc0045eca2544699d92af8a9e9bf6, type: 2}
+  enablePoseSmoothing: 1
+  positionDeadzone: 0.0025
+  rotationDeadzoneDegrees: 2
+  minSmoothSpeed: 4
+  maxSmoothSpeed: 20
+  referenceDistance: 0.3
+  maxDistanceScale: 5
+  depthDeadzoneMultiplier: 2.5
+  preFilterPosSpeed: 10
+  preFilterRotSpeed: 5.5
 --- !u!114 &2099225992
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1397,14 +1497,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: cl
+  mTrackableName: Marker_Cl
   mInitializedInEditor: 1
-  mDataSetPath: Vuforia/ARKimiaDatabase.xml
+  mDataSetPath: 
   mAspectRatio: 1.5
-  mImageTargetType: 0
+  mImageTargetType: 3
   mWidth: 0.1
   mHeight: 0.15
-  mRuntimeTexture: {fileID: 0}
+  mRuntimeTexture: {fileID: 2800000, guid: 4a3a1407ba274254eb8fbbe17f0ceeee, type: 3}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
@@ -1438,8 +1538,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
   mObserverBehaviour: {fileID: 2099225992}
   mHiddenRoot: {fileID: 0}
-  mTargetName: cl
-  mDatasetName: Vuforia/ARKimiaDatabase.xml
+  mTargetName: Marker_Cl
+  mDatasetName: 
   mCastedBehaviour: {fileID: 2099225992}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
@@ -1637,6 +1737,42 @@ PrefabInstance:
       propertyPath: m_Name
       value: MixingCartCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 5382372722793911135, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 5562470979775272692, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5562470979775272692, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5562470979775272692, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5562470979775272692, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5756588718508603245, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5756588718508603245, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5756588718508603245, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5756588718508603245, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6845419451253342348, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1715,6 +1851,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6845419451253342348, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7800355270999115437, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7800355270999115437, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7800355270999115437, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7800355270999115437, guid: f68afeaeb6bd1ef44b3994743b083395, type: 3}
+      propertyPath: m_AnchorMin.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

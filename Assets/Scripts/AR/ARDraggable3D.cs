@@ -25,6 +25,10 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     private bool isMarkerOwned;
     private ElementSO elementData;
 
+    public bool IsDragging { get; private set; }
+    public bool HasDragOffset { get; private set; }
+    public Vector3 DragWorldPosition { get; private set; }
+
     private Camera Cam => arCamera != null
         ? arCamera
         : (Camera.main != null ? Camera.main : FindAnyObjectByType<Camera>());
@@ -32,6 +36,11 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     private void Awake()
     {
         CacheOwnershipAndOrigin();
+    }
+
+    private void OnDisable()
+    {
+        IsDragging = false;
     }
 
     private void CacheOwnershipAndOrigin()
@@ -59,6 +68,8 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void ResetToInitialLocalPosition()
     {
+        HasDragOffset = false;
+        IsDragging = false;
         if (!hasInitialLocalPosition)
             return;
 
@@ -79,6 +90,9 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
             grabOffset = transform.position - ray.GetPoint(enter);
         else
             grabOffset = Vector3.zero;
+
+        IsDragging = true;
+        DragWorldPosition = transform.position;
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -88,7 +102,11 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
         Ray ray = cam.ScreenPointToRay(eventData.position);
         if (dragPlane.Raycast(ray, out float enter))
-            transform.position = ray.GetPoint(enter) + grabOffset;
+        {
+            Vector3 nextPos = ray.GetPoint(enter) + grabOffset;
+            DragWorldPosition = nextPos;
+            transform.position = nextPos;
+        }
 
         if (ARDropZone.Instance != null)
             ARDropZone.Instance.SetHighlight(ARDropZone.Instance.Contains(eventData.position));
@@ -96,13 +114,21 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        IsDragging = false;
         var zone = ARDropZone.Instance;
-        if (zone == null) return;
+        if (zone == null)
+        {
+            HasDragOffset = true;
+            return;
+        }
 
         zone.SetHighlight(false);
 
         if (!zone.Contains(eventData.position))
+        {
+            HasDragOffset = true;
             return;
+        }
 
         onDroppedOnPanel?.Invoke(gameObject);
 

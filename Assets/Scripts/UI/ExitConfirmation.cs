@@ -8,6 +8,11 @@ public class ExitConfirmation : MonoBehaviour
     [SerializeField] private GameObject popupPanel;
 
     public GameObject PopupPanel => popupPanel;
+    public bool IsPopupOpen => popupPanel != null && popupPanel.activeSelf;
+
+    public event System.Action OnPopupOpened;
+    public event System.Action OnPopupClosed;
+    public event System.Action OnExitConfirmed;
 
     public void ConfigureReferences(GameObject panel)
     {
@@ -19,6 +24,8 @@ public class ExitConfirmation : MonoBehaviour
     {
         if (popupPanel != null)
             popupPanel.SetActive(true);
+
+        OnPopupOpened?.Invoke();
     }
 
     // Menutup popup ketika pengguna memilih Tidak
@@ -26,11 +33,15 @@ public class ExitConfirmation : MonoBehaviour
     {
         if (popupPanel != null)
             popupPanel.SetActive(false);
+
+        OnPopupClosed?.Invoke();
     }
 
     // Kembali ke MainMenu ketika pengguna memilih Ya
     public void ConfirmExit()
     {
+        OnExitConfirmed?.Invoke();
+
         Debug.Log("Pengguna memilih kembali ke MainMenu.");
 
         SceneManager.LoadScene("MainMenu");

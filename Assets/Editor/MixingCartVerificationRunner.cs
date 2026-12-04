@@ -776,9 +776,19 @@ namespace ARKimia.EditorTools
                 var itb = targetGo.GetComponent<Vuforia.ImageTargetBehaviour>();
                 Assert(itb != null, $"Case 18f failed: ImageTargetBehaviour missing on ImageTarget_{sym}.");
                 var itbSo = new SerializedObject(itb);
-                Assert(itbSo.FindProperty("mDataSetPath").stringValue == "Vuforia/ARKimiaDatabase.xml" &&
-                       itbSo.FindProperty("mTrackableName").stringValue == sym.ToLowerInvariant(),
-                    $"Case 18f failed: Vuforia database/trackable mismatch on ImageTarget_{sym}.");
+                SerializedProperty typeProp = itbSo.FindProperty("mImageTargetType");
+                Texture2D runtimeTex = itbSo.FindProperty("mRuntimeTexture").objectReferenceValue as Texture2D;
+                string expectedTexPath = $"Assets/TestMarkers/Unsur/{sym}.png";
+                var texImporter = AssetImporter.GetAtPath(expectedTexPath) as TextureImporter;
+                Assert(typeProp != null && typeProp.intValue == 3 &&
+                       runtimeTex != null && AssetDatabase.GetAssetPath(runtimeTex) == expectedTexPath &&
+                       texImporter != null && texImporter.isReadable && texImporter.npotScale == TextureImporterNPOTScale.None &&
+                       string.IsNullOrEmpty(itbSo.FindProperty("mDataSetPath").stringValue) &&
+                       itbSo.FindProperty("mTrackableName").stringValue == $"Marker_{sym}" &&
+                       Mathf.Approximately(itbSo.FindProperty("mWidth").floatValue, 0.1f) &&
+                       Mathf.Approximately(itbSo.FindProperty("mHeight").floatValue, 0.15f) &&
+                       Mathf.Approximately(itbSo.FindProperty("mAspectRatio").floatValue, 1.5f),
+                    $"Case 18f failed: Vuforia From-Image config mismatch on ImageTarget_{sym}.");
             }
 
             manager.ResetCart();

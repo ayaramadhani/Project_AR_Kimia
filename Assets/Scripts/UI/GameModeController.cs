@@ -20,9 +20,9 @@ public class GameModeController : MonoBehaviour
     // Membuka Scene Quiz
     public void OpenQuiz()
     {
-        Debug.Log("Tombol Mode Quiz ditekan.");
+        Debug.Log("Tombol Mode Quiz ditekan. Membuka QuizScene.");
 
-        // Scene Quiz belum dihubungkan.
+        SceneManager.LoadScene("QuizScene");
     }
 
     // Membuka Ensiklopedia (di dalam scene GameMode jika sudah terpasang)

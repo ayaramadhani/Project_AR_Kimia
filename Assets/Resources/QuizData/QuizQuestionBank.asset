@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ebcab29431f1d344a243320dea42b56, type: 3}
+  m_Name: QuizQuestionBank
+  m_EditorClassIdentifier: Assembly-CSharp::ARKimia.Quiz.QuizQuestionBankSO
+  questions:
+  - questionText: Lambang kimia untuk unsur Hidrogen adalah...
+    optionA: H
+    optionB: He
+    optionC: Hg
+    optionD: Hi
+    correctOptionIndex: 0
+  - questionText: Nomor atom unsur Oksigen (O) adalah...
+    optionA: 6
+    optionB: 7
+    optionC: 8
+    optionD: 16
+    correctOptionIndex: 2
+  - questionText: Rumus kimia untuk senyawa Air adalah...
+    optionA: HO2
+    optionB: H2O
+    optionC: H2O2
+    optionD: OH
+    correctOptionIndex: 1
+  - questionText: Garam dapur (NaCl) tersusun dari gabungan unsur...
+    optionA: Nitrogen dan Klorin
+    optionB: Natrium dan Karbon
+    optionC: Kalium dan Klorin
+    optionD: Natrium dan Klorin
+    correctOptionIndex: 3
+  - questionText: Selain sebagai arang dan intan, unsur Karbon (C) di alam juga ditemukan
+      dalam bentuk...
+    optionA: Grafit
+    optionB: Kuarsa
+    optionC: Sulfur
+    optionD: Hematit
+    correctOptionIndex: 0
+  - questionText: Sekitar 78% udara yang kita hirup di atmosfer Bumi tersusun oleh
+      gas...
+    optionA: Oksigen
+    optionB: Nitrogen
+    optionC: Hidrogen
+    optionD: Karbon Dioksida
+    correctOptionIndex: 1
+  - questionText: Rumus kimia untuk senyawa Metana, komponen utama gas alam, adalah...
+    optionA: CO2
+    optionB: NH3
+    optionC: CH4
+    optionD: H2O
+    correctOptionIndex: 2
+  - questionText: Unsur Belerang memiliki lambang kimia...
+    optionA: Be
+    optionB: B
+    optionC: Bl
+    optionD: S
+    correctOptionIndex: 3
+  - questionText: Atom pusat penyusun molekul klorofil pada daun tumbuhan hijau adalah
+      unsur...
+    optionA: Magnesium (Mg)
+    optionB: Natrium (Na)
+    optionC: Klorin (Cl)
+    optionD: Belerang (S)
+    correctOptionIndex: 0
+  - questionText: Sekitar 99% mineral ini di tubuh manusia tersimpan di tulang dan
+      gigi. Unsur tersebut adalah...
+    optionA: Besi (Fe)
+    optionB: Kalsium (Ca)
+    optionC: Natrium (Na)
+    optionD: Karbon (C)
+    correctOptionIndex: 1
+  - questionText: Di dalam tubuh manusia, unsur Besi (Fe) berperan mengikat oksigen
+      pada...
+    optionA: Kalsium tulang
+    optionB: Asam lambung
+    optionC: Hemoglobin darah
+    optionD: Cairan saraf
+    correctOptionIndex: 2
+  - questionText: Proses fotosintesis pada tumbuhan memerlukan gas apa dari udara?
+    optionA: Gas Metana (CH4)
+    optionB: Gas Amonia (NH3)
+    optionC: Gas Hidrogen (H2)
+    optionD: Karbon Dioksida (CO2)
+    correctOptionIndex: 3
+  - questionText: Senyawa Amonia tersusun dari satu atom nitrogen dan tiga atom hidrogen
+      dengan rumus kimia...
+    optionA: NH3
+    optionB: N3H
+    optionC: NO3
+    optionD: NaH
+    correctOptionIndex: 0
+  - questionText: Mengapa logam Natrium (Na) murni harus disimpan di dalam minyak?
+    optionA: Agar warnanya tetap kuning
+    optionB: Karena sangat reaktif terhadap air dan udara
+    optionC: Karena mudah menguap menjadi gas
+    optionD: Agar tidak membeku menjadi es
+    correctOptionIndex: 1
+  - questionText: Gas berbau menyengat yang mudah larut dalam air dan menjadi bahan
+      utama pupuk adalah...
+    optionA: Metana
+    optionB: Karbon Dioksida
+    optionC: Amonia
+    optionD: Oksigen
+    correctOptionIndex: 2
+  - questionText: Ikatan kimia yang terbentuk karena serah terima elektron antara
+      atom logam dan nonlogam disebut...
+    optionA: Ikatan Logam
+    optionB: Ikatan Hidrogen
+    optionC: Ikatan Kovalen
+    optionD: Ikatan Ion
+    correctOptionIndex: 3
+  - questionText: Pada molekul air (H2O), atom hidrogen dan oksigen berbagi pasangan
+      elektron melalui...
+    optionA: Ikatan Kovalen
+    optionB: Ikatan Ion
+    optionC: Reaksi Karat
+    optionD: Gaya Magnet
+    correctOptionIndex: 0
+  - questionText: Partikel subatom bermuatan negatif yang bergerak mengelilingi inti
+      atom disebut...
+    optionA: Proton
+    optionB: Elektron
+    optionC: Neutron
+    optionD: Molekul
+    correctOptionIndex: 1
+  - questionText: Partikel subatom tidak bermuatan (netral) yang berada di dalam
+      inti atom adalah...
+    optionA: Proton
+    optionB: Elektron
+    optionC: Neutron
+    optionD: Ion
+    correctOptionIndex: 2
+  - questionText: Jumlah proton di dalam inti suatu atom menentukan nilai...
+    optionA: Massa Jenis
+    optionB: Ikatan Kovalen
+    optionC: Rumus Senyawa
+    optionD: Nomor Atom
+    correctOptionIndex: 3
+  - questionText: Satu molekul Karbon Dioksida (CO2) tersusun atas...
+    optionA: 1 atom Karbon dan 2 atom Oksigen
+    optionB: 2 atom Karbon dan 1 atom Oksigen
+    optionC: 1 atom Kalsium dan 2 atom Oksigen
+    optionD: 2 atom Karbon dan 2 atom Oksigen
+    correctOptionIndex: 0
+  - questionText: Unsur nonlogam berwarna kuning cerah yang banyak ditemukan di kawah
+      gunung berapi adalah...
+    optionA: Klorin (Cl)
+    optionB: Belerang (S)
+    optionC: Magnesium (Mg)
+    optionD: Nitrogen (N)
+    correctOptionIndex: 1
+  - questionText: Manakah di antara berikut ini yang termasuk unsur kimia tunggal?
+    optionA: Air (H2O)
+    optionB: Garam Dapur (NaCl)
+    optionC: Klorin (Cl)
+    optionD: Metana (CH4)
+    correctOptionIndex: 2
+  - questionText: Es kering (dry ice) yang langsung menyublim menjadi gas merupakan
+      bentuk padat dari...
+    optionA: Amonia (NH3)
+    optionB: Metana (CH4)
+    optionC: Oksigen (O2)
+    optionD: Karbon Dioksida (CO2)
+    correctOptionIndex: 3
+  - questionText: Satuan terkecil dari suatu unsur kimia yang masih mempertahankan
+      sifat unsur tersebut adalah...
+    optionA: Atom
+    optionB: Senyawa
+    optionC: Larutan
+    optionD: Kristal
+    correctOptionIndex: 0

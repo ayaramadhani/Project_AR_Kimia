@@ -25,16 +25,40 @@ namespace ARKimia.Tracking
         [SerializeField] private Vector3 modelLocalOffset = new Vector3(0f, 0.045f, 0f);
         [SerializeField] private Material placeholderBaseMaterial;
 
+        [Header("Pose Smoothing")]
+        [SerializeField] private bool enablePoseSmoothing = true;
+        [SerializeField] private float positionDeadzone = 0.0025f;
+        [SerializeField] private float rotationDeadzoneDegrees = 2.0f;
+        [SerializeField] private float minSmoothSpeed = 4f;
+        [SerializeField] private float maxSmoothSpeed = 20f;
+        [SerializeField] private float referenceDistance = 0.30f;
+        [SerializeField] private float maxDistanceScale = 5.0f;
+        [SerializeField] private float depthDeadzoneMultiplier = 2.5f;
+        [SerializeField] private float preFilterPosSpeed = 10f;
+        [SerializeField] private float preFilterRotSpeed = 5.5f;
+
         private ObserverBehaviour observer;
         private GameObject visualRoot;
+        private ARDraggable3D visualDraggable;
         private Coroutine lostDebounceCoroutine;
         private Coroutine visualLostCoroutine;
+        private Vector3 filteredRawPos;
+        private Quaternion filteredRawRot = Quaternion.identity;
+        private Vector3 smoothedTargetPos;
+        private Quaternion smoothedTargetRot = Quaternion.identity;
+        private Vector3 visualLocalOffset;
+        private Camera cachedTrackingCamera;
+        private bool hasSmoothedPose;
+        private bool wasDragging;
+        private bool isPosMoving;
+        private bool isRotMoving;
 
         public static event Action<ElementTargetHandler> OnTargetDetected;
         public static event Action<ElementTargetHandler> OnTargetLost;
 
         public ElementSO ElementData => elementData;
         public ObserverBehaviour Observer => observer;
+        public GameObject VisualRoot => visualRoot;
         public bool IsTracked { get; private set; }
         public bool IsVisualSuppressed { get; private set; }
         public Status CurrentStatus { get; private set; } = Status.NO_POSE;
@@ -74,6 +98,10 @@ namespace ARKimia.Tracking
 
             CancelLostDebounce();
             CancelVisualLostGrace();
+            hasSmoothedPose = false;
+            wasDragging = false;
+            isPosMoving = false;
+            isRotMoving = false;
 
             if (IsTracked)
             {
@@ -123,7 +151,11 @@ namespace ARKimia.Tracking
                 if (!IsTracked)
                 {
                     IsTracked = true;
+                    hasSmoothedPose = false;
+                    wasDragging = false;
+                    visualLocalOffset = modelLocalOffset;
                     ResetVisualDragPosition();
+                    SnapSmoothedPose();
                     RefreshVisualVisibility();
                     OnTargetDetected?.Invoke(this);
                 }
@@ -191,6 +223,10 @@ namespace ARKimia.Tracking
         private void CompleteTargetLost()
         {
             CancelVisualLostGrace();
+            hasSmoothedPose = false;
+            wasDragging = false;
+            isPosMoving = false;
+            isRotMoving = false;
             if (!IsTracked)
                 return;
 
@@ -259,6 +295,175 @@ namespace ARKimia.Tracking
 
             visualRoot = BuildBohrVisual(elementData, transform, modelLocalOffset, placeholderBaseMaterial, spawnPlaceholderIfNoPrefab);
             SetupVisualDraggable(visualRoot);
+            visualDraggable = visualRoot != null ? visualRoot.GetComponent<ARDraggable3D>() : null;
+            visualLocalOffset = modelLocalOffset;
+        }
+
+        private void LateUpdate()
+        {
+            if (!enablePoseSmoothing || visualRoot == null || !visualRoot.activeSelf)
+                return;
+
+            UpdateSmoothedPose(Time.unscaledDeltaTime);
+        }
+
+        public void StepPoseSmoothingForTest(float deltaTime)
+        {
+            if (!enablePoseSmoothing || visualRoot == null || !visualRoot.activeSelf)
+                return;
+
+            UpdateSmoothedPose(deltaTime);
+        }
+
+        public void SetTrackingCameraForTest(Camera cam)
+        {
+            cachedTrackingCamera = cam;
+        }
+
+        private Camera ResolveTrackingCamera()
+        {
+            if (cachedTrackingCamera != null && cachedTrackingCamera.isActiveAndEnabled)
+                return cachedTrackingCamera;
+
+            cachedTrackingCamera = Camera.main != null ? Camera.main : FindAnyObjectByType<Camera>();
+            return cachedTrackingCamera;
+        }
+
+        private void SnapSmoothedPose()
+        {
+            filteredRawPos = transform.position;
+            filteredRawRot = transform.rotation;
+            smoothedTargetPos = transform.position;
+            smoothedTargetRot = transform.rotation;
+            hasSmoothedPose = true;
+            isPosMoving = false;
+            isRotMoving = false;
+            if (visualRoot != null)
+            {
+                ApplySmoothedPoseToVisual();
+            }
+        }
+
+        private void ApplySmoothedPoseToVisual()
+        {
+            Vector3 scaledOffset = Vector3.Scale(visualLocalOffset, transform.lossyScale);
+            visualRoot.transform.SetPositionAndRotation(
+                smoothedTargetPos + smoothedTargetRot * scaledOffset,
+                smoothedTargetRot);
+        }
+
+        private void UpdateSmoothedPose(float dt)
+        {
+            if (!hasSmoothedPose)
+            {
+                SnapSmoothedPose();
+                return;
+            }
+
+            if (visualDraggable != null && visualDraggable.IsDragging)
+            {
+                // Freeze marker jitter while the user drags the atom.
+                visualRoot.transform.SetPositionAndRotation(visualDraggable.DragWorldPosition, smoothedTargetRot);
+                wasDragging = true;
+                return;
+            }
+
+            if (wasDragging)
+            {
+                wasDragging = false;
+                isPosMoving = false;
+                isRotMoving = false;
+                filteredRawPos = smoothedTargetPos;
+                filteredRawRot = smoothedTargetRot;
+                if (visualDraggable != null && visualDraggable.HasDragOffset)
+                {
+                    Vector3 localDelta = Quaternion.Inverse(smoothedTargetRot) * (visualDraggable.DragWorldPosition - smoothedTargetPos);
+                    Vector3 lossy = transform.lossyScale;
+                    visualLocalOffset = new Vector3(
+                        Mathf.Abs(lossy.x) > 1e-5f ? localDelta.x / lossy.x : localDelta.x,
+                        Mathf.Abs(lossy.y) > 1e-5f ? localDelta.y / lossy.y : localDelta.y,
+                        Mathf.Abs(lossy.z) > 1e-5f ? localDelta.z / lossy.z : localDelta.z);
+                }
+                else
+                {
+                    visualLocalOffset = modelLocalOffset;
+                }
+            }
+            else if (visualDraggable != null && !visualDraggable.HasDragOffset)
+            {
+                visualLocalOffset = modelLocalOffset;
+            }
+
+            if (dt > 0f)
+            {
+                Camera cam = ResolveTrackingCamera();
+                float distScale = 1f;
+                Vector3 camForward = Vector3.forward;
+                if (cam != null)
+                {
+                    float dist = Vector3.Distance(cam.transform.position, transform.position);
+                    distScale = Mathf.Clamp(dist / Mathf.Max(referenceDistance, 0.05f), 1f, maxDistanceScale);
+                    camForward = cam.transform.forward;
+                }
+
+                // Stage 1: Heavy low-pass pre-filter cancels zero-mean PnP jitter before deadzone check.
+                float prePosAlpha = 1f - Mathf.Exp(-preFilterPosSpeed * dt);
+                float preRotAlpha = 1f - Mathf.Exp(-preFilterRotSpeed * dt);
+                filteredRawPos = Vector3.Lerp(filteredRawPos, transform.position, prePosAlpha);
+                filteredRawRot = Quaternion.Slerp(filteredRawRot, transform.rotation, preRotAlpha);
+
+                // Stage 2: Distance-scaled anisotropic (lateral + depth) deadzone & rotation deadzone.
+                Vector3 posDiff = filteredRawPos - smoothedTargetPos;
+                float depthComp = Vector3.Dot(posDiff, camForward);
+                float depthErr = Mathf.Abs(depthComp);
+                float latErr = (posDiff - camForward * depthComp).magnitude;
+
+                float effLatDz = Mathf.Max(positionDeadzone * distScale, 1e-4f);
+                float effDepthDz = Mathf.Max(positionDeadzone * depthDeadzoneMultiplier * distScale, 1e-4f);
+                float normPosErr = Mathf.Sqrt(
+                    (latErr / effLatDz) * (latErr / effLatDz) +
+                    (depthErr / effDepthDz) * (depthErr / effDepthDz));
+
+                if (!isPosMoving && normPosErr > 1f)
+                    isPosMoving = true;
+
+                if (isPosMoving)
+                {
+                    if (normPosErr <= 0.20f)
+                    {
+                        smoothedTargetPos = filteredRawPos;
+                        isPosMoving = false;
+                    }
+                    else
+                    {
+                        float tPos = Mathf.Clamp01((normPosErr - 0.20f) / 2.5f);
+                        float posSpeed = Mathf.Lerp(minSmoothSpeed, maxSmoothSpeed, tPos);
+                        smoothedTargetPos = Vector3.Lerp(smoothedTargetPos, filteredRawPos, 1f - Mathf.Exp(-posSpeed * dt));
+                    }
+                }
+
+                float effRotDz = Mathf.Max(rotationDeadzoneDegrees * distScale, 0.1f);
+                float rotDelta = Quaternion.Angle(filteredRawRot, smoothedTargetRot);
+                if (!isRotMoving && rotDelta > effRotDz)
+                    isRotMoving = true;
+
+                if (isRotMoving)
+                {
+                    if (rotDelta <= effRotDz * 0.20f)
+                    {
+                        smoothedTargetRot = filteredRawRot;
+                        isRotMoving = false;
+                    }
+                    else
+                    {
+                        float tRot = Mathf.Clamp01((rotDelta - effRotDz * 0.20f) / Mathf.Max(effRotDz * 3.0f, 1f));
+                        float rotSpeed = Mathf.Lerp(minSmoothSpeed, maxSmoothSpeed, tRot);
+                        smoothedTargetRot = Quaternion.Slerp(smoothedTargetRot, filteredRawRot, 1f - Mathf.Exp(-rotSpeed * dt));
+                    }
+                }
+            }
+
+            ApplySmoothedPoseToVisual();
         }
 
         private static void SetupVisualDraggable(GameObject root)

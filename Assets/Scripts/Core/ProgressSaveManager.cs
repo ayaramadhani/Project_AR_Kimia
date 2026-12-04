@@ -14,6 +14,7 @@ public static class ProgressSaveManager
         public List<string> discoveredElements = new List<string>();
         public List<string> discoveredCompounds = new List<string>();
         public List<string> history = new List<string>();
+        public int quizHighScore = 0;
     }
 
     private static ProgressData data;
@@ -113,6 +114,27 @@ public static class ProgressSaveManager
     {
         LoadProgress();
         return new List<string>(data.history);
+    }
+
+    public static int GetQuizHighScore()
+    {
+        LoadProgress();
+        return Mathf.Clamp(data.quizHighScore, 0, 100);
+    }
+
+    /// <summary>
+    /// Updates stored quiz high score only when the new score strictly exceeds the existing record.
+    /// </summary>
+    public static bool TryUpdateQuizHighScore(int score)
+    {
+        LoadProgress();
+        int clamped = Mathf.Clamp(score, 0, 100);
+        if (clamped <= data.quizHighScore)
+            return false;
+
+        data.quizHighScore = clamped;
+        SaveProgress();
+        return true;
     }
 
     // Menghapus progress aplikasi, tetapi tidak menghapus pengaturan audio.
