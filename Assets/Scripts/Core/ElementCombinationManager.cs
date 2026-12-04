@@ -35,6 +35,8 @@ namespace ARKimia.Gameplay
         private readonly HashSet<CompoundSO> unreadCompounds = new HashSet<CompoundSO>();
 
         private GameObject activeCompoundInstance;
+        private ARDraggable3D compoundDraggable;
+        private bool compoundWasDragging;
         private readonly List<ElementTargetHandler> compoundAnchorTargets = new List<ElementTargetHandler>();
         private Vector3 compoundMixedLocalOffset;
         private Coroutine reactionUnlockCoroutine;
@@ -190,6 +192,22 @@ namespace ARKimia.Gameplay
         {
             if (activeCompoundInstance != null && compoundAnchorTargets.Count > 0)
             {
+                // Saat senyawa sedang di-drag, jangan timpa posisinya
+                if (compoundDraggable != null && compoundDraggable.IsDragging)
+                {
+                    compoundWasDragging = true;
+                    return;
+                }
+
+                // Setelah drag selesai, simpan posisi baru sebagai offset dari kartu
+                if (compoundWasDragging)
+                {
+                    compoundWasDragging = false;
+                    Vector3 physCenter = ComputePhysicalAnchorsCentroid(out Quaternion physRot);
+                    compoundMixedLocalOffset = Quaternion.Inverse(physRot) *
+                        (activeCompoundInstance.transform.position - physCenter);
+                }
+
                 UpdateCompoundAnchorPose();
             }
         }
@@ -383,7 +401,10 @@ namespace ARKimia.Gameplay
             DropVisualSpawner dropSpawner = FindAnyObjectByType<DropVisualSpawner>();
             if (dropSpawner != null)
             {
-                dropSpawner.SyncElementVisualCount(element, Mathf.Max(0, clampedTotal - effectivePhysical));
+                // Satu model "virtual" (jika ada) sudah mewakili 1 unit, jangan dihitung dua kali
+                int virtualCount = (virtualAtomVisuals.TryGetValue(element, out GameObject v) && v != null) ? 1 : 0;
+                int spawnerTarget = Mathf.Max(0, clampedTotal - effectivePhysical - virtualCount);
+                dropSpawner.SyncElementVisualCount(element, spawnerTarget);
             }
 
             RecalculateElementQuantity(element, forceNotify: false);
@@ -765,8 +786,28 @@ namespace ARKimia.Gameplay
                 activeCompoundInstance = BuildPlaceholderMolecule(compound, parent, spawnPos, spawnRot);
             }
 
+            MakeCompoundDraggable(activeCompoundInstance);   // <-- tambahan
             Vector3 puffWorldPos = parent != null ? parent.TransformPoint(spawnPos) : spawnPos;
             SpawnSmokePuff(puffWorldPos);
+        }
+
+        private void MakeCompoundDraggable(GameObject go)
+        {
+            if (go == null)
+                return;
+
+            // ARDraggable3D mewajibkan Collider di object yang sama
+            if (go.GetComponent<Collider>() == null)
+            {
+                SphereCollider col = go.AddComponent<SphereCollider>();
+                col.radius = 0.07f;
+            }
+
+            compoundDraggable = go.GetComponent<ARDraggable3D>();
+            if (compoundDraggable == null)
+            {
+                compoundDraggable = go.AddComponent<ARDraggable3D>();
+            }
         }
 
         private void UpdateCompoundAnchorPose()
@@ -1108,6 +1149,8 @@ namespace ARKimia.Gameplay
         {
             compoundAnchorTargets.Clear();
             compoundMixedLocalOffset = Vector3.zero;
+            compoundDraggable = null;          // <-- tambahan
+            compoundWasDragging = false;       // <-- tambahan
             if (activeCompoundInstance != null)
             {
                 DestroySafe(activeCompoundInstance);
@@ -1306,6 +1349,19 @@ namespace ARKimia.Gameplay
             else
                 manualExtras[element] = extra;
 
+            RecalculateElementQuantity(element, forceNotify: true);
+        }
+
+        public void RemovePhysicalElementFromCart(ElementSO element)
+        {
+            if (element == null || IsReactionLocked)
+                return;
+
+            if (GetPhysicalMarkerCount(element) <= 0)
+                return;
+
+            // Sembunyikan model kartu dan keluarkan dari keranjang
+            suppressedPhysicalElements.Add(element);
             RecalculateElementQuantity(element, forceNotify: true);
         }
     }

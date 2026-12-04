@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -24,14 +23,14 @@ public class ARDraggable3D : MonoBehaviour,
     private Vector3 initialLocalPosition;
     private bool hasInitialLocalPosition;
     private bool isMarkerOwned;
+    private bool wasOverZone;
+
+    // Identitas elemen untuk objek virtual
     private ElementSO elementData;
 
     public bool IsDragging { get; private set; }
     public bool HasDragOffset { get; private set; }
     public Vector3 DragWorldPosition { get; private set; }
-
-    // Identitas elemen untuk objek virtual
-    private ElementSO elementData;
 
     private Camera Cam => arCamera != null
         ? arCamera
@@ -69,11 +68,6 @@ public class ARDraggable3D : MonoBehaviour,
         initialLocalPosition = transform.localPosition;
         hasInitialLocalPosition = true;
         isMarkerOwned = GetComponentInParent<ARKimia.Tracking.ElementTargetHandler>() != null;
-    }
-
-    public void SetElementData(ElementSO element)
-    {
-        elementData = element;
     }
 
     public void ResetToInitialLocalPosition()
@@ -126,15 +120,23 @@ public class ARDraggable3D : MonoBehaviour,
 
         if (ARDropZone.Instance != null)
         {
-            ARDropZone.Instance.SetHighlight(
-                ARDropZone.Instance.Contains(eventData.position)
-            );
+            bool over = ARDropZone.Instance.Contains(eventData.position);
+            ARDropZone.Instance.SetHighlight(over);
+
+            if (over && !wasOverZone && AudioManager.Instance != null)
+                AudioManager.Instance.PlayDrop();
+
+            wasOverZone = over;
         }
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
         IsDragging = false;
+
+        if (ARDropZone.Instance != null)
+            ARDropZone.Instance.EndObjectDrag();
+        
         var zone = ARDropZone.Instance;
         if (zone == null)
         {
@@ -152,9 +154,26 @@ public class ARDraggable3D : MonoBehaviour,
 
         onDroppedOnPanel?.Invoke(gameObject);
 
+        // Suara saat objek AR dimasukkan ke panel kanan
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayDrop();
+
         if (isMarkerOwned)
         {
+            var handler = GetComponentInParent<ARKimia.Tracking.ElementTargetHandler>();
+
             ResetToInitialLocalPosition();
+
+            if (handler != null && ElementCombinationManager.Instance != null)
+                ElementCombinationManager.Instance.RemovePhysicalElementFromCart(handler.ElementData);
+
+            return;
+        }
+
+        var mgr = ElementCombinationManager.Instance;
+        if (mgr != null && mgr.ActiveCompoundVisual == gameObject)
+        {
+            mgr.ClearActiveCompoundVisual();   // senyawa dari kartu: dibersihkan dengan rapi
             return;
         }
 
@@ -176,22 +195,5 @@ public class ARDraggable3D : MonoBehaviour,
             }
             Destroy(gameObject);
         }
-
-        // Model virtual harus dihapus dan kuantitasnya dikurangi.
-        DropVisualSpawner spawner = FindAnyObjectByType<DropVisualSpawner>();
-
-        if (spawner != null &&
-            spawner.RemoveSpawnedVisual(gameObject, out ElementSO element))
-        {
-            if (ElementCombinationManager.Instance != null)
-            {
-                ElementCombinationManager.Instance.RemoveOneManualQuantity(element);
-            }
-
-            return;
-        }
-
-        if (destroyOnDrop)
-            Destroy(gameObject);
     }
 }

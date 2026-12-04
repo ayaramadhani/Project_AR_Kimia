@@ -633,30 +633,5 @@ namespace ARKimia.Tracking
             }
         }
 
-        private void SetupVisualDraggable(GameObject root)
-        {
-            if (root == null)
-                return;
-
-            // Tambahkan Collider jika belum tersedia.
-            if (root.GetComponent<Collider>() == null &&
-                root.GetComponentInChildren<Collider>() == null)
-            {
-                SphereCollider collider = root.AddComponent<SphereCollider>();
-                collider.radius = 0.07f;
-                collider.isTrigger = false;
-            }
-
-            // Tambahkan komponen drag jika belum tersedia.
-            ARDraggable3D draggable = root.GetComponent<ARDraggable3D>();
-
-            if (draggable == null)
-            {
-                draggable = root.AddComponent<ARDraggable3D>();
-            }
-
-            // Simpan posisi awal model.
-            draggable.ResetToInitialLocalPosition();
-        }
     }
 }

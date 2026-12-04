@@ -9,6 +9,8 @@ public class ResetProgressPopup : MonoBehaviour
     public void ShowPopup()
     {
         popupPanel.SetActive(true);
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayPopUp();
     }
 
     public void HidePopup()
@@ -19,6 +21,9 @@ public class ResetProgressPopup : MonoBehaviour
     public void ConfirmResetProgress()
     {
         ProgressSaveManager.ResetAllProgress();
+
+        if (ARKimia.Gameplay.ElementCombinationManager.Instance != null)
+        ARKimia.Gameplay.ElementCombinationManager.Instance.ReloadProgressFromSave();
 
         popupPanel.SetActive(false);
 

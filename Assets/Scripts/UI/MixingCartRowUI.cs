@@ -128,6 +128,9 @@ namespace ARKimia.UI
         {
             if (boundElement != null)
             {
+                if (AudioManager.Instance != null)          // <-- tambahan
+                    AudioManager.Instance.PlaySelect();
+
                 onAdjustRequested?.Invoke(boundElement, -1);
             }
         }
@@ -136,6 +139,9 @@ namespace ARKimia.UI
         {
             if (boundElement != null)
             {
+                if (AudioManager.Instance != null)          // <-- tambahan
+                    AudioManager.Instance.PlaySelect();
+
                 onAdjustRequested?.Invoke(boundElement, 1);
             }
         }

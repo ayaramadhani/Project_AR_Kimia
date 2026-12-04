@@ -201,14 +201,36 @@ public class ElementSidebarUI : MonoBehaviour
         int count = 0;
 
         if (current == Tab.Unsur)
-{
-    foreach (var e in db.Elements.Where(x => x != null).OrderBy(x => x.AtomicNumber))
-    {
-        if (!Match(f, e.displayName, e.Symbol)) continue;
-        Instantiate(itemPrefab, listParent).Setup(e);
-        count++;
-    }
-}
+        {
+            IEnumerable<ElementSO> source;
+
+            if (onlyShowDiscovered)
+            {
+                // Hanya unsur yang sudah pernah di-scan / di-drop (tersimpan di progress)
+                source = boundManager != null
+                    ? boundManager.DiscoveredElementOrder.Where(x => x != null)
+                    : Enumerable.Empty<ElementSO>();
+            }
+            else
+            {
+                source = db != null ? db.Elements.Where(x => x != null) : Enumerable.Empty<ElementSO>();
+            }
+
+            foreach (var e in source.OrderBy(x => x.AtomicNumber))
+            {
+                if (!Match(f, e.displayName, e.Symbol)) continue;
+
+                var item = Instantiate(itemPrefab, listParent);
+                item.name = $"SidebarItem_{e.Symbol}";
+                item.gameObject.SetActive(true);
+
+                bool unread = boundManager != null && boundManager.IsElementUnread(e);
+                item.Setup(e, unread);
+
+                count++;
+            }
+        }
+
         else if (current == Tab.Senyawa)
         {
             IReadOnlyList<CompoundSO> source = (onlyShowDiscovered && boundManager != null)
@@ -242,7 +264,7 @@ public class ElementSidebarUI : MonoBehaviour
             if (count == 0)
                 emptyText.text = f.Length > 0
                     ? "Tidak ditemukan"
-                    : (current == Tab.Unsur ? "Belum ada unsur" : "Belum ada senyawa");
+                    : (current == Tab.Unsur ? "Scan kartu untuk menemukan unsur" : "Belum ada senyawa");
         }
 
         RefreshUnreadBadges();

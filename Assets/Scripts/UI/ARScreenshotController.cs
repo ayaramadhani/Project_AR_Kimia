@@ -175,6 +175,12 @@ public class ARScreenshotController : MonoBehaviour
             saveToastTimer = saveToastDuration;
             saveToastRoot.SetActive(true);
         }
+
+        if (AudioManager.Instance != null)
+        {
+            if (message.StartsWith("Gagal")) AudioManager.Instance.PlayCancel();
+            else AudioManager.Instance.PlayAccept();
+        }
     }
 
     // =====================================
@@ -354,6 +360,9 @@ public class ARScreenshotController : MonoBehaviour
         // =====================================
 
         screenshotPanel.SetActive(true);
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayPopUp();
 
         HideUIWhilePanelOpen();
 

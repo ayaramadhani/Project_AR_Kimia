@@ -18,11 +18,13 @@ public class MainMenuController : MonoBehaviour
     }
 
     // Menampilkan popup konfirmasi keluar.
-    public void ShowExitPopup()
+    public void ShowExitPopup()   // nama fungsi punya kalian bisa berbeda
     {
         exitPopupPanel.SetActive(true);
-    }
 
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayPopUp();
+    }
     // Menutup popup ketika tombol Tidak ditekan.
     public void CancelExit()
     {

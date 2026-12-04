@@ -164,6 +164,9 @@ public class EncyclopediaPopup : MonoBehaviour, IPointerClickHandler
 
     void Open()
     {
+        if (!panel.activeSelf && AudioManager.Instance != null)
+            AudioManager.Instance.PlayPopUp();
+
         if (group != null) group.alpha = 0f;
         panel.SetActive(true);
         if (card != null) card.gameObject.SetActive(true);
@@ -176,6 +179,9 @@ public class EncyclopediaPopup : MonoBehaviour, IPointerClickHandler
 
     public void Close()
     {
+        if (panel != null && panel.activeSelf && AudioManager.Instance != null)
+            AudioManager.Instance.PlayCancel();
+
         if (anim != null) StopCoroutine(anim);
         if (panel != null) panel.SetActive(false);
     }

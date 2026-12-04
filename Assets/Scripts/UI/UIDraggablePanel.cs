@@ -128,6 +128,9 @@ namespace ARKimia.UI
                 || eventData.delta.sqrMagnitude >= (dragThreshold * dragThreshold))
             {
                 isDragging = true;
+
+                if (AudioManager.Instance != null)          // <-- tambahan
+                    AudioManager.Instance.PlayDrag();
             }
         }
 
@@ -142,6 +145,9 @@ namespace ARKimia.UI
                     || eventData.delta.sqrMagnitude >= (dragThreshold * dragThreshold))
                 {
                     isDragging = true;
+
+                    if (AudioManager.Instance != null)      // <-- tambahan
+                        AudioManager.Instance.PlayDrag();
                 }
             }
 
@@ -160,6 +166,8 @@ namespace ARKimia.UI
 
         public void OnEndDrag(PointerEventData eventData)
         {
+            bool wasDragging = isDragging;              // <-- tambahan
+
             ClampToBoundary();
             SyncPositionToLinked();
             if (gameObject.activeInHierarchy)
@@ -170,6 +178,9 @@ namespace ARKimia.UI
             {
                 isDragging = false;
             }
+
+            if (wasDragging && AudioManager.Instance != null)   // <-- tambahan
+                AudioManager.Instance.PlayDrop();
         }
 
         public void OnPointerUp(PointerEventData eventData)
