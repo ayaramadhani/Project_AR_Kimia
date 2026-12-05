@@ -562,7 +562,7 @@ namespace ARKimia.EditorTools
             boxRt.anchorMax = new Vector2(0.5f, 0.5f);
             boxRt.pivot = new Vector2(0.5f, 0.5f);
             boxRt.anchoredPosition = Vector2.zero;
-            boxRt.sizeDelta = new Vector2(780f, 390f);
+            boxRt.sizeDelta = new Vector2(960f, 480f);
             var boxImg = boxRt.gameObject.AddComponent<Image>();
             boxImg.sprite = bgPopUp;
             boxImg.color = Color.white;
@@ -572,43 +572,43 @@ namespace ARKimia.EditorTools
                 boxRt,
                 juaSdf,
                 "Apakah Anda yakin ingin keluar ke Main Menu?",
-                38f,
+                48f,
                 Color.white,
                 TextAlignmentOptions.Center);
             promptTxt.textWrappingMode = TextWrappingModes.Normal;
             promptTxt.rectTransform.anchorMin = new Vector2(0f, 1f);
             promptTxt.rectTransform.anchorMax = new Vector2(1f, 1f);
             promptTxt.rectTransform.pivot = new Vector2(0.5f, 1f);
-            promptTxt.rectTransform.offsetMin = new Vector2(64f, -210f);
-            promptTxt.rectTransform.offsetMax = new Vector2(-64f, -54f);
+            promptTxt.rectTransform.offsetMin = new Vector2(72f, -260f);
+            promptTxt.rectTransform.offsetMax = new Vector2(-72f, -68f);
             promptTxt.raycastTarget = false;
 
             RectTransform cancelRt = CreateRect("ButtonBack", boxRt);
             cancelRt.anchorMin = new Vector2(0.5f, 0.5f);
             cancelRt.anchorMax = new Vector2(0.5f, 0.5f);
             cancelRt.pivot = new Vector2(0.5f, 0.5f);
-            cancelRt.anchoredPosition = new Vector2(-168f, -95f);
-            cancelRt.sizeDelta = new Vector2(236f, 68f);
+            cancelRt.anchoredPosition = new Vector2(-205f, -118f);
+            cancelRt.sizeDelta = new Vector2(290f, 86f);
             var cancelImg = cancelRt.gameObject.AddComponent<Image>();
             cancelImg.sprite = bgBack;
             var cancelBtn = cancelRt.gameObject.AddComponent<Button>();
             cancelBtn.targetGraphic = cancelImg;
-            TMP_Text cancelTxt = CreateTmpText("Label", cancelRt, juaSdf, "Batal", 34f, Color.white, TextAlignmentOptions.Center);
-            StretchFull(cancelTxt.rectTransform, 6f);
+            TMP_Text cancelTxt = CreateTmpText("Label", cancelRt, juaSdf, "Batal", 40f, Color.white, TextAlignmentOptions.Center);
+            StretchFull(cancelTxt.rectTransform, 8f);
             cancelTxt.raycastTarget = false;
 
             RectTransform exitRt = CreateRect("ButtonExit", boxRt);
             exitRt.anchorMin = new Vector2(0.5f, 0.5f);
             exitRt.anchorMax = new Vector2(0.5f, 0.5f);
             exitRt.pivot = new Vector2(0.5f, 0.5f);
-            exitRt.anchoredPosition = new Vector2(168f, -95f);
-            exitRt.sizeDelta = new Vector2(236f, 68f);
+            exitRt.anchoredPosition = new Vector2(205f, -118f);
+            exitRt.sizeDelta = new Vector2(290f, 86f);
             var exitImg = exitRt.gameObject.AddComponent<Image>();
             exitImg.sprite = bgOut;
             var exitBtn = exitRt.gameObject.AddComponent<Button>();
             exitBtn.targetGraphic = exitImg;
-            TMP_Text exitTxt = CreateTmpText("Label", exitRt, juaSdf, "Iya", 34f, Hex("#2D2C5B"), TextAlignmentOptions.Center);
-            StretchFull(exitTxt.rectTransform, 6f);
+            TMP_Text exitTxt = CreateTmpText("Label", exitRt, juaSdf, "Iya", 40f, Hex("#2D2C5B"), TextAlignmentOptions.Center);
+            StretchFull(exitTxt.rectTransform, 8f);
             exitTxt.raycastTarget = false;
 
             var exitCtrl = canvasRoot.gameObject.AddComponent<ExitConfirmation>();

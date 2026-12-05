@@ -31,6 +31,10 @@ namespace ARKimia.UI
         [SerializeField] private GameObject panelRoot;
         [SerializeField] private Button backdropButton;
         [SerializeField] private Button closeButton;
+        [SerializeField] private float backdropSafeMarginLeft = 64f;
+        [SerializeField] private float backdropSafeMarginRight = 48f;
+        [SerializeField] private float backdropSafeMarginTop = 80f;
+        [SerializeField] private float backdropSafeMarginBottom = 40f;
 
         [Header("Bookmark Tabs")]
         [SerializeField] private RectTransform bookmarkIndexRect;
@@ -390,10 +394,70 @@ namespace ARKimia.UI
                 bookmarkGlosariumButton.onClick.AddListener(() => OnBookmarkClicked(BookTab.Glosarium));
             if (closeButton != null)
                 closeButton.onClick.AddListener(Close);
-            if (backdropButton != null)
-                backdropButton.onClick.AddListener(Close);
+            SetupBackdropCloseIsolation();
 
             buttonsWired = true;
+        }
+
+        private void SetupBackdropCloseIsolation()
+        {
+            if (backdropButton != null)
+            {
+                if (panelRoot != null && backdropButton.gameObject == panelRoot)
+                {
+                    // Move backdrop close listener to a sibling catcher behind BookRoot so book clicks never bubble into Close().
+                    backdropButton.enabled = false;
+                    Image overlayImg = panelRoot.GetComponent<Image>();
+                    if (overlayImg != null)
+                        overlayImg.raycastTarget = false;
+
+                    Transform existingCatcher = panelRoot.transform.Find("BackdropCloseCatcher");
+                    RectTransform catcherRt = existingCatcher != null
+                        ? existingCatcher as RectTransform
+                        : new GameObject("BackdropCloseCatcher", typeof(RectTransform)).GetComponent<RectTransform>();
+                    catcherRt.SetParent(panelRoot.transform, false);
+                    catcherRt.SetSiblingIndex(0);
+                    catcherRt.anchorMin = Vector2.zero;
+                    catcherRt.anchorMax = Vector2.one;
+                    catcherRt.offsetMin = Vector2.zero;
+                    catcherRt.offsetMax = Vector2.zero;
+                    catcherRt.localScale = Vector3.one;
+
+                    Image catcherImg = catcherRt.GetComponent<Image>() ?? catcherRt.gameObject.AddComponent<Image>();
+                    catcherImg.color = new Color(0f, 0f, 0f, 0f);
+                    catcherImg.raycastTarget = true;
+
+                    Button catcherBtn = catcherRt.GetComponent<Button>() ?? catcherRt.gameObject.AddComponent<Button>();
+                    catcherBtn.transition = Selectable.Transition.None;
+                    catcherBtn.targetGraphic = catcherImg;
+                    catcherBtn.onClick.RemoveListener(Close);
+                    catcherBtn.onClick.AddListener(Close);
+                }
+                else
+                {
+                    backdropButton.onClick.AddListener(Close);
+                }
+            }
+
+            RectTransform bookRoot = panelRoot != null ? panelRoot.transform.Find("BookRoot") as RectTransform : null;
+            if (bookRoot != null)
+            {
+                Transform existingBlocker = bookRoot.Find("BookClickBlocker");
+                RectTransform blockerRt = existingBlocker != null
+                    ? existingBlocker as RectTransform
+                    : new GameObject("BookClickBlocker", typeof(RectTransform)).GetComponent<RectTransform>();
+                blockerRt.SetParent(bookRoot, false);
+                blockerRt.SetSiblingIndex(0);
+                blockerRt.anchorMin = Vector2.zero;
+                blockerRt.anchorMax = Vector2.one;
+                blockerRt.offsetMin = new Vector2(-backdropSafeMarginLeft, -backdropSafeMarginBottom);
+                blockerRt.offsetMax = new Vector2(backdropSafeMarginRight, backdropSafeMarginTop);
+                blockerRt.localScale = Vector3.one;
+
+                Image blockerImg = blockerRt.GetComponent<Image>() ?? blockerRt.gameObject.AddComponent<Image>();
+                blockerImg.color = new Color(0f, 0f, 0f, 0f);
+                blockerImg.raycastTarget = true;
+            }
         }
 
         private void OnBookmarkClicked(BookTab tab)

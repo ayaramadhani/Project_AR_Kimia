@@ -87,7 +87,7 @@ namespace ARKimia.EditorTools
             manager.ResetCart();
             Assert(!frame49.activeSelf && !frame52.activeSelf && !gabungRoot.activeSelf, "Case 1 failed: Panels must start hidden.");
 
-            EncyclopediaBookUI bookUi = safeArea.GetComponentInChildren<EncyclopediaBookUI>(true);
+            EncyclopediaBookUI bookUi = ui.GetComponentInChildren<EncyclopediaBookUI>(true);
             Assert(bookUi != null && !bookUi.PanelRoot.activeSelf, "Case 1b failed: EncyclopediaBookUI must exist and start closed.");
             var bookAwake = typeof(EncyclopediaBookUI).GetMethod("Awake", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
             var bookOnEnable = typeof(EncyclopediaBookUI).GetMethod("OnEnable", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
