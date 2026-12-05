@@ -94,9 +94,9 @@ namespace ARKimia.EditorTools
 
             // Q9a. SFX asset wiring sanity
             Assert(ui.SfxAudioSource != null, "Q9a failed: SfxAudioSource missing on QuizUIController.");
-            Assert(ui.SfxAcceptClip != null && ui.SfxAcceptClip.name == "save_02", "Q9a failed: SfxAcceptClip must be save_02.");
-            Assert(ui.SfxCancelClip != null && ui.SfxCancelClip.name == "error_05", "Q9a failed: SfxCancelClip must be error_05.");
-            Assert(ui.SfxPopupClip != null && ui.SfxPopupClip.name == "open_01", "Q9a failed: SfxPopupClip must be open_01.");
+            Assert(ui.SfxAcceptClip != null && ui.SfxAcceptClip.name == "Accept-button", "Q9a failed: SfxAcceptClip must be Accept-button.");
+            Assert(ui.SfxCancelClip != null && ui.SfxCancelClip.name == "Cancel-button", "Q9a failed: SfxCancelClip must be Cancel-button.");
+            Assert(ui.SfxPopupClip != null && ui.SfxPopupClip.name == "Pop-up", "Q9a failed: SfxPopupClip must be Pop-up.");
 
             // Q1. Bank integrity (25 distinct valid questions)
             QuizQuestionBankSO bank = session.QuestionBank;

@@ -65,12 +65,14 @@ public class AudioManager : MonoBehaviour
     // tetap dilakukan oleh SettingsController.
     public void SetMusicVolume(float value100)
     {
-        mixer.SetFloat(MIXER_MUSIC, ToDecibel(value100 / 100f));
+        if (mixer != null)
+            mixer.SetFloat(MIXER_MUSIC, ToDecibel(value100 / 100f));
     }
 
     public void SetSFXVolume(float value100)
     {
-        mixer.SetFloat(MIXER_SFX, ToDecibel(value100 / 100f));
+        if (mixer != null)
+            mixer.SetFloat(MIXER_SFX, ToDecibel(value100 / 100f));
     }
 
     private float ToDecibel(float value01)
@@ -87,10 +89,12 @@ public class AudioManager : MonoBehaviour
     private void PlayMusicForScene(string sceneName)
     {
         // GANTI nama scene sesuai nama scene di project kalian
+        if (musicSource == null) return;
         AudioClip target = null;
         switch (sceneName)
         {
             case "MainMenu":  target = musicMainMenu;  break;
+            case "GameMode":  target = musicMainMenu;  break;
             case "ARScene":   target = musicARScene;   break;
             case "QuizScene": target = musicQuizScene; break;
         }
@@ -112,6 +116,6 @@ public class AudioManager : MonoBehaviour
 
     private void Play(AudioClip clip)
     {
-        if (clip != null) sfxSource.PlayOneShot(clip);
+        if (clip != null && sfxSource != null) sfxSource.PlayOneShot(clip);
     }
 }

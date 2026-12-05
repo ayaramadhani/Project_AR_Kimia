@@ -22,7 +22,8 @@ public class ExitConfirmation : MonoBehaviour
     // Menampilkan popup konfirmasi
    public void ShowPopup()
     {
-        popupPanel.SetActive(true);
+        if (popupPanel != null)
+            popupPanel.SetActive(true);
         if (AudioManager.Instance != null)
             AudioManager.Instance.PlayPopUp();
 

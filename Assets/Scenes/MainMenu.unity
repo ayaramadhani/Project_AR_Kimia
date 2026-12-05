@@ -5636,8 +5636,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Aksi ini akan mereset progres secara keseluruhan, termasuk seluruh isi
-    ensiklopedia dan daftar elemen yang ditemukan '
+  m_text: Aksi ini akan mereset progres secara keseluruhan, termasuk seluruh isi
+    ensiklopedia dan nilai tertinggi quiz yang didapatkan
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 10acab4456abcc84b974a4ea40e92246, type: 2}
   m_sharedMaterial: {fileID: 6451513856391935252, guid: 10acab4456abcc84b974a4ea40e92246, type: 2}

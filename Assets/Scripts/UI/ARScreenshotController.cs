@@ -152,8 +152,16 @@ public class ARScreenshotController : MonoBehaviour
         if (string.IsNullOrEmpty(message))
             return;
 
-        // Diproses pada Update agar aman untuk callback native.
+        // Diproses pada Update jika dipanggil dari thread callback native.
         pendingToastMessage = message;
+        try
+        {
+            ApplyToastImmediate(message);
+            pendingToastMessage = null;
+        }
+        catch
+        {
+        }
     }
 
     public void HideSaveToastImmediate()

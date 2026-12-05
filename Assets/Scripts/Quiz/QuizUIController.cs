@@ -390,7 +390,7 @@ namespace ARKimia.Quiz
             if (sessionController != null)
                 sessionController.SetPaused(true);
 
-            PlaySfx(sfxPopupClip);
+            PlaySfx(sfxPopupClip, suppressWhenAudioManagerActive: true);
         }
 
         private void HandleExitPopupClosed()
@@ -398,12 +398,12 @@ namespace ARKimia.Quiz
             if (sessionController != null)
                 sessionController.SetPaused(false);
 
-            PlaySfx(sfxCancelClip);
+            PlaySfx(sfxCancelClip, suppressWhenAudioManagerActive: true);
         }
 
         private void HandleExitConfirmed()
         {
-            PlaySfx(sfxAcceptClip, surviveSceneLoad: true);
+            PlaySfx(sfxAcceptClip, surviveSceneLoad: true, suppressWhenAudioManagerActive: true);
         }
 
         private static float GetSoundVolume01()
@@ -411,13 +411,16 @@ namespace ARKimia.Quiz
             return Mathf.Clamp01(PlayerPrefs.GetFloat("SoundVolume", 100f) / 100f);
         }
 
-        private void PlaySfx(AudioClip clip, bool surviveSceneLoad = false)
+        private void PlaySfx(AudioClip clip, bool surviveSceneLoad = false, bool suppressWhenAudioManagerActive = false)
         {
             if (clip == null)
                 return;
 
             LastPlayedSfxClip = clip;
             PlayedSfxCount++;
+
+            if (suppressWhenAudioManagerActive && AudioManager.Instance != null)
+                return;
 
             float volume = GetSoundVolume01();
             if (volume <= 0f || !Application.isPlaying)
