@@ -210,7 +210,7 @@ public class ElementListItemUI : MonoBehaviour,
             if (scroll) scroll.OnDrag(e);
             return;
         }
-        if (ghost) ghost.position = e.position;
+        if (ghost) MoveGhost(e.position);
     }
 
     public void OnEndDrag(PointerEventData e)
@@ -225,8 +225,12 @@ public class ElementListItemUI : MonoBehaviour,
         if (ghost) Destroy(ghost.gameObject);
         draggingItem = false;
 
+        Canvas rc = sidebar != null ? sidebar.GetComponentInParent<Canvas>() : null;
+        if (rc != null) rc = rc.rootCanvas;
+        Camera uiCam = (rc != null && rc.renderMode != RenderMode.ScreenSpaceOverlay) ? rc.worldCamera : null;
+
         if (sidebar != null && RectTransformUtility.RectangleContainsScreenPoint(
-                (RectTransform)sidebar.transform, e.position, null)) return;
+                (RectTransform)sidebar.transform, e.position, uiCam)) return;
 
         if (element != null)
         {
@@ -235,6 +239,25 @@ public class ElementListItemUI : MonoBehaviour,
         else if (compound != null)
         {
             QuickdropEvents.RaiseCompoundDropped(compound, e.position);
+        }
+    }
+
+    void MoveGhost(Vector2 screenPos)
+    {
+        if (ghost == null) return;
+
+        Canvas root = ghost.GetComponentInParent<Canvas>();
+        if (root != null) root = root.rootCanvas;
+
+        if (root != null && root.renderMode != RenderMode.ScreenSpaceOverlay)
+        {
+            if (RectTransformUtility.ScreenPointToWorldPointInRectangle(
+                    (RectTransform)root.transform, screenPos, root.worldCamera, out Vector3 wp))
+                ghost.position = wp;
+        }
+        else
+        {
+            ghost.position = screenPos;
         }
     }
 
@@ -258,7 +281,7 @@ public class ElementListItemUI : MonoBehaviour,
 
         ghost = (RectTransform)go.transform;
         ghost.sizeDelta = new Vector2(160, 120);
-        ghost.position = pos;
+        MoveGhost(pos);
     }
 
     void OnDisable() { CancelPress(); if (ghost) Destroy(ghost.gameObject); }

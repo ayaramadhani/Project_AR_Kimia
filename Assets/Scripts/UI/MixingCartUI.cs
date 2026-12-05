@@ -216,6 +216,7 @@ namespace ARKimia.UI
             boundManager.OnElementDiscovered += HandleElementDiscovered;
             boundManager.OnCompoundDiscovered += HandleCompoundDiscovered;
             boundManager.OnCombinationSuccess += HandleCombinationSuccess;
+            boundManager.OnCombinationFailed += HandleCombinationFailed;
             boundManager.OnCartReset += HandleCartReset;
             boundManager.OnReactionLockChanged += HandleReactionLockChanged;
         }
@@ -229,6 +230,7 @@ namespace ARKimia.UI
             boundManager.OnElementDiscovered -= HandleElementDiscovered;
             boundManager.OnCompoundDiscovered -= HandleCompoundDiscovered;
             boundManager.OnCombinationSuccess -= HandleCombinationSuccess;
+            boundManager.OnCombinationFailed -= HandleCombinationFailed;
             boundManager.OnCartReset -= HandleCartReset;
             boundManager.OnReactionLockChanged -= HandleReactionLockChanged;
             boundManager = null;
@@ -242,6 +244,9 @@ namespace ARKimia.UI
             if (!currentToastBatch.Contains(element))
             {
                 currentToastBatch.Add(element);
+                
+                if (AudioManager.Instance != null)     
+                AudioManager.Instance.PlayPopUp();
             }
 
             if (currentToastBatch.Count == 1)
@@ -282,14 +287,6 @@ namespace ARKimia.UI
                     if (qty > 0)
                     {
                         CreateOrUpdateRow(element, qty, boundManager.GetMinAllowedQuantity(element), animatePop: false);
-                    }
-                }
-
-                foreach (var target in boundManager.TrackedTargets)
-                {
-                    if (target != null && target.ElementData != null && boundManager.HasZeroedPhysicalMarker(target.ElementData))
-                    {
-                        CreateOrUpdateRow(target.ElementData, 0, boundManager.GetMinAllowedQuantity(target.ElementData), animatePop: false);
                     }
                 }
             }
@@ -366,10 +363,15 @@ namespace ARKimia.UI
 
         private void HandleResetClicked()
         {
-            if (boundManager != null)
-            {
-                boundManager.ZeroAllElementsAndClearModels();
-            }
+            if (boundManager == null)
+                return;
+
+            boundManager.ZeroAllElementsAndClearModels();
+
+            // Kosongkan semua row, termasuk row angka 0 milik kartu yang masih terlihat kamera
+            ClearAllRowInstances();
+            isMinimized = false;
+            RefreshViewStates(animateExpand: false);
         }
 
         private void HandleCartReset()
@@ -409,12 +411,21 @@ namespace ARKimia.UI
 
             discoveryPopupRoot.SetActive(true);
 
+            if (AudioManager.Instance != null)          // <-- tambahan
+                AudioManager.Instance.PlayGabungkan();
+
             if (popupContinueButton != null && EventSystem.current != null)
             {
                 EventSystem.current.SetSelectedGameObject(popupContinueButton.gameObject);
             }
         }
 
+        private void HandleCombinationFailed()
+        {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayCancel();
+        }
+        
         private void HandleMinimizeClicked()
         {
             if (activeRows.Count == 0)
@@ -641,6 +652,7 @@ namespace ARKimia.UI
             {
                 if (kvp.Value != null)
                 {
+                    kvp.Value.gameObject.SetActive(false);
                     DestroyRowObject(kvp.Value.gameObject);
                 }
             }

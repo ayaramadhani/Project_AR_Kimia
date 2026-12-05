@@ -36,6 +36,7 @@ namespace ARKimia.UI
 
         public void OnBeginDrag(PointerEventData eventData)
         {
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayDrag();
             Target?.OnBeginDrag(eventData);
         }
 

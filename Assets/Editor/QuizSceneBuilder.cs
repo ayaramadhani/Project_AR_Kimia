@@ -392,9 +392,9 @@ namespace ARKimia.EditorTools
             sfxSource.loop = false;
             sfxSource.spatialBlend = 0f;
 
-            AudioClip sfxAccept = AssetDatabase.LoadAssetAtPath<AudioClip>($"{QuizSfxFolder}/save_02.wav");
-            AudioClip sfxCancel = AssetDatabase.LoadAssetAtPath<AudioClip>($"{QuizSfxFolder}/error_05.wav");
-            AudioClip sfxPopup = AssetDatabase.LoadAssetAtPath<AudioClip>($"{QuizSfxFolder}/open_01.wav");
+            AudioClip sfxAccept = AssetDatabase.LoadAssetAtPath<AudioClip>($"{QuizSfxFolder}/Accept-button.wav");
+            AudioClip sfxCancel = AssetDatabase.LoadAssetAtPath<AudioClip>($"{QuizSfxFolder}/Cancel-button.wav");
+            AudioClip sfxPopup = AssetDatabase.LoadAssetAtPath<AudioClip>($"{QuizSfxFolder}/Pop-up.wav");
             uiCtrl.ConfigureAudio(sfxSource, sfxAccept, sfxCancel, sfxPopup);
 
             EditorSceneManager.MarkSceneDirty(scene);

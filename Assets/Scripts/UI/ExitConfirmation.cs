@@ -24,6 +24,8 @@ public class ExitConfirmation : MonoBehaviour
     {
         if (popupPanel != null)
             popupPanel.SetActive(true);
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayPopUp();
 
         OnPopupOpened?.Invoke();
     }

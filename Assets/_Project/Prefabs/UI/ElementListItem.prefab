@@ -288,6 +288,7 @@ GameObject:
   - component: {fileID: 8326682185565259053}
   - component: {fileID: 946233665674419821}
   - component: {fileID: 7786695620170112872}
+  - component: {fileID: 8116257855782579301}
   m_Layer: 5
   m_Name: ElementListItem
   m_TagString: Untagged
@@ -432,3 +433,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ElementListItemUI
   symbolText: {fileID: 6692043081476144592}
   nameText: {fileID: 5153695830948143441}
+  unreadBadge: {fileID: 0}
+  longPressSeconds: 0.5
+--- !u!114 &8116257855782579301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6472705139245321436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bf9dace12304a24b9085de8c0f15067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSFX
+  type: 2

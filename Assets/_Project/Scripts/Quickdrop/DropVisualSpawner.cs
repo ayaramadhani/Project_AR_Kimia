@@ -41,15 +41,33 @@ public class DropVisualSpawner : MonoBehaviour
     void OnElement(ElementSO e, Vector2 pos)
     {
         if (e == null) return;
-        if (ElementCombinationManager.Instance != null && !ElementCombinationManager.Instance.CanIncrement(e))
+
+        if (ElementCombinationManager.Instance != null &&
+            !ElementCombinationManager.Instance.CanIncrement(e))
+        {
+            // Gagal: elemen sudah mencapai batas
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayCancel();
             return;
+        }
+
+        GameObject go = SpawnElementVisual(e, pos);
+        if (go == null) return;
+
+        // Berhasil: objek muncul di AR
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayDrop();
+    }
+
+    GameObject SpawnElementVisual(ElementSO e, Vector2 pos)
+    {
+        if (Cam == null) return null;
 
         GameObject go = e.BohrModelPrefab != null
             ? Instantiate(e.BohrModelPrefab)
             : AtomPlaceholder.Create(e, atomSize, null);
-        Place(go, pos);
 
-        if (go == null) return;
+        if (go == null) return null;
+
+        Place(go, pos);
 
         if (!spawnedByElement.TryGetValue(e, out var list))
         {
@@ -63,6 +81,8 @@ public class DropVisualSpawner : MonoBehaviour
         {
             draggable.SetElementData(e);
         }
+
+        return go;
     }
 
     void OnCompound(CompoundSO c, Vector2 pos)
@@ -88,6 +108,8 @@ public class DropVisualSpawner : MonoBehaviour
             go = MakeLabel(c.ChemicalFormula);
         }
         Place(go, pos);
+
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayDrop();
     }
 
     void Place(GameObject go, Vector2 screenPos)
@@ -118,13 +140,15 @@ public class DropVisualSpawner : MonoBehaviour
         if (go == null) return;
 
         Renderer[] renderers = go.GetComponentsInChildren<Renderer>(true);
+
         for (int i = 0; i < renderers.Length; i++)
         {
             renderers[i].shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             renderers[i].receiveShadows = false;
         }
 
-        if (go.GetComponent<Collider>() == null && go.GetComponentInChildren<Collider>() == null)
+        if (go.GetComponent<Collider>() == null &&
+            go.GetComponentInChildren<Collider>() == null)
         {
             var col = go.AddComponent<SphereCollider>();
             col.radius = Mathf.Max(0.03f, atomSize);
@@ -150,15 +174,23 @@ public class DropVisualSpawner : MonoBehaviour
 
     public void SyncElementVisualCount(ElementSO e, int targetCount)
     {
-        if (e == null || !spawnedByElement.TryGetValue(e, out var list))
-            return;
+        if (e == null) return;
+        targetCount = Mathf.Max(0, targetCount);
+
+        if (!spawnedByElement.TryGetValue(e, out var list))
+        {
+            if (targetCount == 0) return;
+            list = new List<GameObject>();
+            spawnedByElement[e] = list;
+        }
 
         for (int i = list.Count - 1; i >= 0; i--)
         {
             if (list[i] == null) list.RemoveAt(i);
         }
 
-        while (list.Count > Mathf.Max(0, targetCount))
+        // Kurangi kelebihan
+        while (list.Count > targetCount)
         {
             int lastIdx = list.Count - 1;
             GameObject go = list[lastIdx];
@@ -169,6 +201,19 @@ public class DropVisualSpawner : MonoBehaviour
                 if (Application.isPlaying) Destroy(go);
                 else DestroyImmediate(go);
             }
+        }
+
+        // Tambah kekurangan (untuk tombol +)
+        while (list.Count < targetCount)
+        {
+            int idx = list.Count;
+            // Posisi layar: sekitar tengah, digeser sedikit tiap objek agar tidak menumpuk
+            Vector2 pos = new Vector2(
+                Screen.width  * (0.5f + ((idx % 3) - 1) * 0.08f),
+                Screen.height * (0.5f - (idx / 3 % 2) * 0.12f));
+
+            if (SpawnElementVisual(e, pos) == null)
+                break;   // mencegah loop tak berujung kalau kamera tidak ada
         }
     }
 

@@ -82,6 +82,9 @@ public class SettingsController : MonoBehaviour
             settingsBackdrop.SetActive(true);
         FitSettingsPanelToViewport();
         settingsPanel.SetActive(true);
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayPopUp();
     }
 
     public void CloseSettings()
@@ -94,20 +97,24 @@ public class SettingsController : MonoBehaviour
     public void UpdateMusicValue(float value)
     {
         int volume = Mathf.RoundToInt(value);
-
         musicValueText.text = volume.ToString();
 
         PlayerPrefs.SetFloat("MusicVolume", value);
         PlayerPrefs.Save();
+
+        if (AudioManager.Instance != null)            // <-- tambahan
+            AudioManager.Instance.SetMusicVolume(value);
     }
 
     public void UpdateSoundValue(float value)
     {
         int volume = Mathf.RoundToInt(value);
-
         soundValueText.text = volume.ToString();
 
         PlayerPrefs.SetFloat("SoundVolume", value);
         PlayerPrefs.Save();
+
+        if (AudioManager.Instance != null)            // <-- tambahan
+            AudioManager.Instance.SetSFXVolume(value);
     }
 }

@@ -5,13 +5,13 @@ using ARKimia.Data;
 using ARKimia.Gameplay;
 
 [RequireComponent(typeof(Collider))]
-public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class ARDraggable3D : MonoBehaviour,
+    IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    [Header("Kamera AR (kosongkan = Camera.main)")]
+    [Header("Kamera AR")]
     [SerializeField] private Camera arCamera;
 
     [Header("Bidang gerak")]
-    [Tooltip("ON: bergerak sejajar layar. OFF: bergerak di bidang datar (horizontal).")]
     [SerializeField] private bool moveParallelToScreen = true;
 
     [Header("Saat dilepas di atas panel kanan")]
@@ -23,6 +23,9 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     private Vector3 initialLocalPosition;
     private bool hasInitialLocalPosition;
     private bool isMarkerOwned;
+    private bool wasOverZone;
+
+    // Identitas elemen untuk objek virtual
     private ElementSO elementData;
 
     public bool IsDragging { get; private set; }
@@ -51,7 +54,13 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
             hasInitialLocalPosition = true;
         }
 
-        isMarkerOwned = GetComponentInParent<ARKimia.Tracking.ElementTargetHandler>() != null;
+        isMarkerOwned =
+            GetComponentInParent<ARKimia.Tracking.ElementTargetHandler>() != null;
+    }
+
+    public void SetElementData(ElementSO element)
+    {
+        elementData = element;
     }
 
     public void CaptureInitialLocalPosition()
@@ -59,11 +68,6 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         initialLocalPosition = transform.localPosition;
         hasInitialLocalPosition = true;
         isMarkerOwned = GetComponentInParent<ARKimia.Tracking.ElementTargetHandler>() != null;
-    }
-
-    public void SetElementData(ElementSO element)
-    {
-        elementData = element;
     }
 
     public void ResetToInitialLocalPosition()
@@ -79,13 +83,18 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     public void OnBeginDrag(PointerEventData eventData)
     {
         CacheOwnershipAndOrigin();
+
         Camera cam = Cam;
         if (cam == null) return;
 
-        Vector3 normal = moveParallelToScreen ? -cam.transform.forward : Vector3.up;
+        Vector3 normal = moveParallelToScreen
+            ? -cam.transform.forward
+            : Vector3.up;
+
         dragPlane = new Plane(normal, transform.position);
 
         Ray ray = cam.ScreenPointToRay(eventData.position);
+
         if (dragPlane.Raycast(ray, out float enter))
             grabOffset = transform.position - ray.GetPoint(enter);
         else
@@ -101,6 +110,7 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         if (cam == null) return;
 
         Ray ray = cam.ScreenPointToRay(eventData.position);
+
         if (dragPlane.Raycast(ray, out float enter))
         {
             Vector3 nextPos = ray.GetPoint(enter) + grabOffset;
@@ -109,12 +119,24 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         }
 
         if (ARDropZone.Instance != null)
-            ARDropZone.Instance.SetHighlight(ARDropZone.Instance.Contains(eventData.position));
+        {
+            bool over = ARDropZone.Instance.Contains(eventData.position);
+            ARDropZone.Instance.SetHighlight(over);
+
+            if (over && !wasOverZone && AudioManager.Instance != null)
+                AudioManager.Instance.PlayDrop();
+
+            wasOverZone = over;
+        }
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
         IsDragging = false;
+
+        if (ARDropZone.Instance != null)
+            ARDropZone.Instance.EndObjectDrag();
+        
         var zone = ARDropZone.Instance;
         if (zone == null)
         {
@@ -132,9 +154,26 @@ public class ARDraggable3D : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
         onDroppedOnPanel?.Invoke(gameObject);
 
+        // Suara saat objek AR dimasukkan ke panel kanan
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayDrop();
+
         if (isMarkerOwned)
         {
+            var handler = GetComponentInParent<ARKimia.Tracking.ElementTargetHandler>();
+
             ResetToInitialLocalPosition();
+
+            if (handler != null && ElementCombinationManager.Instance != null)
+                ElementCombinationManager.Instance.RemovePhysicalElementFromCart(handler.ElementData);
+
+            return;
+        }
+
+        var mgr = ElementCombinationManager.Instance;
+        if (mgr != null && mgr.ActiveCompoundVisual == gameObject)
+        {
+            mgr.ClearActiveCompoundVisual();   // senyawa dari kartu: dibersihkan dengan rapi
             return;
         }
 

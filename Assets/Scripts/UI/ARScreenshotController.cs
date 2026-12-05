@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using TMPro;
 using UnityEngine;
@@ -11,13 +12,24 @@ public class ARScreenshotController : MonoBehaviour
     private const float ReferenceStageWidth = 1920f;
     private const float ReferenceStageHeight = 1080f;
 
+    [Header("UI yang Disembunyikan Saat Screenshot")]
+    [SerializeField] private GameObject[] uiToHide;
+
     [Header("UI References")]
     [SerializeField] private GameObject leftSidebar;
     [SerializeField] private GameObject[] additionalHudRoots;
+
+    [Header("Screenshot Preview")]
     [SerializeField] private GameObject screenshotPanel;
     [SerializeField] private RectTransform screenshotStage;
     [SerializeField] private RawImage screenshotPreview;
     [SerializeField] private AspectRatioFitter aspectRatioFitter;
+
+    [Header("Kamera AR")]
+    [SerializeField] private Camera arCamera;
+
+    [Header("UI yang Disembunyikan Selama Panel Screenshot Terbuka")]
+    [SerializeField] private GameObject[] uiHiddenWhilePanelOpen;
 
     [Header("Save Notification Toast")]
     [SerializeField] private GameObject saveToastRoot;
@@ -26,10 +38,13 @@ public class ARScreenshotController : MonoBehaviour
 
     private Texture2D currentScreenshot;
     private bool isCapturing = false;
-    private bool[] previousHudActiveStates;
-    private bool previousLeftSidebarActive = true;
+
+    private bool[] panelHiddenStates;
+    private bool isPanelUIHidden = false;
+
     private float saveToastTimer = 0f;
     private volatile string pendingToastMessage;
+
     private int lastScreenWidth = -1;
     private int lastScreenHeight = -1;
 
@@ -37,6 +52,10 @@ public class ARScreenshotController : MonoBehaviour
     public RectTransform ScreenshotStage => screenshotStage;
     public GameObject SaveToastRoot => saveToastRoot;
     public TMP_Text SaveToastText => saveToastText;
+
+    // =====================================
+    // KONFIGURASI REFERENSI
+    // =====================================
 
     public void ConfigureReferences(
         GameObject sidebar,
@@ -58,33 +77,43 @@ public class ARScreenshotController : MonoBehaviour
         saveToastText = toastText;
     }
 
+    // =====================================
+    // UPDATE
+    // =====================================
+
     private void Update()
     {
         if (!string.IsNullOrEmpty(pendingToastMessage))
         {
             string msg = pendingToastMessage;
             pendingToastMessage = null;
+
             ApplyToastImmediate(msg);
         }
 
         if (saveToastRoot != null && saveToastRoot.activeSelf)
         {
             saveToastTimer -= Time.unscaledDeltaTime;
+
             if (saveToastTimer <= 0f)
-            {
                 HideSaveToastImmediate();
-            }
         }
     }
 
     private void LateUpdate()
     {
-        if (screenshotPanel != null && screenshotPanel.activeInHierarchy &&
-            (Screen.width != lastScreenWidth || Screen.height != lastScreenHeight))
+        if (screenshotPanel != null &&
+            screenshotPanel.activeInHierarchy &&
+            (Screen.width != lastScreenWidth ||
+             Screen.height != lastScreenHeight))
         {
             FitStageToViewport();
         }
     }
+
+    // =====================================
+    // MENYESUAIKAN UKURAN SCREENSHOT STAGE
+    // =====================================
 
     public void FitStageToViewport()
     {
@@ -94,24 +123,36 @@ public class ARScreenshotController : MonoBehaviour
         if (screenshotStage == null)
             return;
 
-        RectTransform parentRt = screenshotStage.parent as RectTransform;
-        if (parentRt == null || parentRt.rect.width <= 0f || parentRt.rect.height <= 0f)
+        RectTransform parentRt =
+            screenshotStage.parent as RectTransform;
+
+        if (parentRt == null ||
+            parentRt.rect.width <= 0f ||
+            parentRt.rect.height <= 0f)
             return;
 
         float scale = Mathf.Min(
             parentRt.rect.width / ReferenceStageWidth,
-            parentRt.rect.height / ReferenceStageHeight);
+            parentRt.rect.height / ReferenceStageHeight
+        );
+
         if (scale <= 0f)
             return;
 
-        screenshotStage.localScale = new Vector3(scale, scale, 1f);
+        screenshotStage.localScale =
+            new Vector3(scale, scale, 1f);
     }
+
+    // =====================================
+    // SAVE NOTIFICATION TOAST
+    // =====================================
 
     public void ShowSaveToast(string message)
     {
         if (string.IsNullOrEmpty(message))
             return;
 
+        // Diproses pada Update jika dipanggil dari thread callback native.
         pendingToastMessage = message;
         try
         {
@@ -120,7 +161,6 @@ public class ARScreenshotController : MonoBehaviour
         }
         catch
         {
-            // Deferred to main-thread Update() when invoked from a native async callback thread.
         }
     }
 
@@ -128,6 +168,7 @@ public class ARScreenshotController : MonoBehaviour
     {
         pendingToastMessage = null;
         saveToastTimer = 0f;
+
         if (saveToastRoot != null)
             saveToastRoot.SetActive(false);
     }
@@ -142,6 +183,12 @@ public class ARScreenshotController : MonoBehaviour
             saveToastTimer = saveToastDuration;
             saveToastRoot.SetActive(true);
         }
+
+        if (AudioManager.Instance != null)
+        {
+            if (message.StartsWith("Gagal")) AudioManager.Instance.PlayCancel();
+            else AudioManager.Instance.PlayAccept();
+        }
     }
 
     // =====================================
@@ -152,110 +199,287 @@ public class ARScreenshotController : MonoBehaviour
     {
         if (!isActiveAndEnabled)
         {
-            Debug.LogError("ARScreenshotController harus berada pada GameObject aktif untuk menjalankan coroutine screenshot.");
+            Debug.LogError(
+                "ARScreenshotController harus berada pada GameObject aktif."
+            );
             return;
         }
 
         if (isCapturing)
             return;
 
+        if (screenshotPanel == null)
+        {
+            Debug.LogError("Screenshot Panel belum diatur!");
+            return;
+        }
+
+        if (screenshotPreview == null)
+        {
+            Debug.LogError("Screenshot Preview belum diatur!");
+            return;
+        }
+
+        if (arCamera == null)
+        {
+            Debug.LogError("AR Camera belum diatur!");
+            return;
+        }
+
         HideSaveToastImmediate();
+
         StartCoroutine(CaptureARScreen());
     }
 
     private IEnumerator CaptureARScreen()
     {
         isCapturing = true;
+
+        Texture2D newScreenshot = null;
+
+        Dictionary<GameObject, bool> previousStates =
+            new Dictionary<GameObject, bool>();
+
+        RenderTexture rt = null;
+        RenderTexture previousTarget = null;
+        RenderTexture previousActive = null;
+
         try
         {
-            // Sembunyikan UI sementara, simpan status aktif tiap panel.
-            if (leftSidebar != null)
+            // Sembunyikan UI yang tidak boleh masuk screenshot.
+
+            if (uiToHide != null)
             {
-                previousLeftSidebarActive = leftSidebar.activeSelf;
-                leftSidebar.SetActive(false);
+                foreach (GameObject ui in uiToHide)
+                    HideAndRemember(ui, previousStates);
             }
 
-            if (additionalHudRoots != null && additionalHudRoots.Length > 0)
-            {
-                if (previousHudActiveStates == null || previousHudActiveStates.Length != additionalHudRoots.Length)
-                    previousHudActiveStates = new bool[additionalHudRoots.Length];
+            HideAndRemember(leftSidebar, previousStates);
 
-                for (int i = 0; i < additionalHudRoots.Length; i++)
-                {
-                    GameObject hud = additionalHudRoots[i];
-                    previousHudActiveStates[i] = hud != null && hud.activeSelf;
-                    if (hud != null)
-                        hud.SetActive(false);
-                }
+            if (additionalHudRoots != null)
+            {
+                foreach (GameObject hud in additionalHudRoots)
+                    HideAndRemember(hud, previousStates);
             }
 
-            if (screenshotPanel != null)
-                screenshotPanel.SetActive(false);
+            HideAndRemember(screenshotPanel, previousStates);
 
-            // Tunggu sampai frame selesai dirender.
+            Canvas.ForceUpdateCanvases();
+
+            // Tunggu sampai UI selesai diperbarui.
+
             yield return new WaitForEndOfFrame();
 
-            // Ambil screenshot.
-            Texture2D newScreenshot =
-                ScreenCapture.CaptureScreenshotAsTexture();
+            int width = Screen.width;
+            int height = Screen.height;
 
-            if (screenshotPanel != null)
+            if (width <= 0 || height <= 0)
             {
-                screenshotPanel.SetActive(true);
-                FitStageToViewport();
-            }
-            else
-            {
-                RestoreHudVisibility();
+                Debug.LogError("Resolusi layar tidak valid!");
+                yield break;
             }
 
-            // Hapus gambar sebelumnya.
-            if (currentScreenshot != null)
-            {
-                Destroy(currentScreenshot);
-            }
+            // Buat RenderTexture sementara.
 
-            currentScreenshot = newScreenshot;
+            rt = new RenderTexture(
+                width,
+                height,
+                24,
+                RenderTextureFormat.ARGB32
+            );
 
-            // Tampilkan screenshot di preview.
-            if (screenshotPreview != null)
-                screenshotPreview.texture = currentScreenshot;
+            previousTarget = arCamera.targetTexture;
+            previousActive = RenderTexture.active;
 
-            // Sesuaikan rasio gambar.
-            if (aspectRatioFitter != null && currentScreenshot != null)
-            {
-                aspectRatioFitter.aspectRatio =
-                    (float)currentScreenshot.width /
-                    currentScreenshot.height;
+            // Render khusus dari AR Camera.
 
-                aspectRatioFitter.aspectMode =
-                    AspectRatioFitter.AspectMode.FitInParent;
-            }
+            arCamera.targetTexture = rt;
+            arCamera.Render();
+
+            RenderTexture.active = rt;
+
+            newScreenshot = new Texture2D(
+                width,
+                height,
+                TextureFormat.RGB24,
+                false
+            );
+
+            newScreenshot.ReadPixels(
+                new Rect(0, 0, width, height),
+                0,
+                0
+            );
+
+            newScreenshot.Apply();
+
+            Debug.Log("Screenshot berhasil dibuat.");
+            Debug.Log("Resolusi: " + width + " x " + height);
         }
         finally
         {
+            // Kembalikan target kamera.
+
+            if (arCamera != null)
+                arCamera.targetTexture = previousTarget;
+
+            RenderTexture.active = previousActive;
+
+            // Hapus RenderTexture sementara.
+
+            if (rt != null)
+            {
+                rt.Release();
+                Destroy(rt);
+            }
+
+            // Kembalikan UI ke kondisi sebelumnya.
+
+            RestoreCaptureUI(previousStates);
+
             isCapturing = false;
         }
+
+        // Periksa hasil screenshot.
+
+        if (newScreenshot == null)
+        {
+            Debug.LogError("Screenshot gagal diambil!");
+            yield break;
+        }
+
+        if (newScreenshot.width <= 0 ||
+            newScreenshot.height <= 0)
+        {
+            Debug.LogError("Resolusi screenshot tidak valid!");
+            Destroy(newScreenshot);
+            yield break;
+        }
+
+        // Hapus screenshot sebelumnya.
+
+        if (currentScreenshot != null)
+            Destroy(currentScreenshot);
+
+        currentScreenshot = newScreenshot;
+
+        // =====================================
+        // 2. MENAMPILKAN SCREENSHOT PREVIEW
+        // =====================================
+
+        screenshotPanel.SetActive(true);
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayPopUp();
+
+        HideUIWhilePanelOpen();
+
+        Canvas.ForceUpdateCanvases();
+
+        screenshotPreview.gameObject.SetActive(true);
+        screenshotPreview.enabled = true;
+        screenshotPreview.color = Color.white;
+        screenshotPreview.texture = currentScreenshot;
+
+        // Sesuaikan rasio gambar.
+
+        if (aspectRatioFitter != null)
+        {
+            aspectRatioFitter.aspectMode =
+                AspectRatioFitter.AspectMode.FitInParent;
+
+            aspectRatioFitter.aspectRatio =
+                (float)currentScreenshot.width /
+                currentScreenshot.height;
+        }
+
+        FitStageToViewport();
+
+        screenshotPreview.SetAllDirty();
+        Canvas.ForceUpdateCanvases();
+
+        Debug.Log("Screenshot Preview berhasil ditampilkan.");
     }
 
-    private void RestoreHudVisibility()
-    {
-        if (leftSidebar != null)
-            leftSidebar.SetActive(previousLeftSidebarActive);
+    // =====================================
+    // HELPER: MENYEMBUNYIKAN UI
+    // =====================================
 
-        if (additionalHudRoots != null && previousHudActiveStates != null)
+    private void HideAndRemember(
+        GameObject ui,
+        Dictionary<GameObject, bool> previousStates)
+    {
+        if (ui == null || previousStates.ContainsKey(ui))
+            return;
+
+        previousStates.Add(ui, ui.activeSelf);
+        ui.SetActive(false);
+    }
+
+    // =====================================
+    // HELPER: MENGEMBALIKAN UI
+    // =====================================
+
+    private void RestoreCaptureUI(
+        Dictionary<GameObject, bool> previousStates)
+    {
+        foreach (KeyValuePair<GameObject, bool> item in previousStates)
         {
-            int count = Mathf.Min(additionalHudRoots.Length, previousHudActiveStates.Length);
-            for (int i = 0; i < count; i++)
-            {
-                if (additionalHudRoots[i] != null)
-                    additionalHudRoots[i].SetActive(previousHudActiveStates[i]);
-            }
+            if (item.Key != null)
+                item.Key.SetActive(item.Value);
         }
     }
 
     // =====================================
-    // 2. DOWNLOAD SCREENSHOT
+    // 3. UI SELAMA PANEL SCREENSHOT TERBUKA
+    // =====================================
+
+    private void HideUIWhilePanelOpen()
+    {
+        if (isPanelUIHidden ||
+            uiHiddenWhilePanelOpen == null)
+            return;
+
+        panelHiddenStates =
+            new bool[uiHiddenWhilePanelOpen.Length];
+
+        for (int i = 0; i < uiHiddenWhilePanelOpen.Length; i++)
+        {
+            GameObject ui = uiHiddenWhilePanelOpen[i];
+
+            if (ui != null)
+            {
+                panelHiddenStates[i] = ui.activeSelf;
+                ui.SetActive(false);
+            }
+        }
+
+        isPanelUIHidden = true;
+    }
+
+    private void RestoreUIAfterPanelClosed()
+    {
+        if (!isPanelUIHidden ||
+            uiHiddenWhilePanelOpen == null)
+            return;
+
+        for (int i = 0; i < uiHiddenWhilePanelOpen.Length; i++)
+        {
+            GameObject ui = uiHiddenWhilePanelOpen[i];
+
+            if (ui != null &&
+                panelHiddenStates != null &&
+                i < panelHiddenStates.Length)
+            {
+                ui.SetActive(panelHiddenStates[i]);
+            }
+        }
+
+        isPanelUIHidden = false;
+    }
+
+    // =====================================
+    // 4. DOWNLOAD SCREENSHOT
     // =====================================
 
     public void DownloadScreenshot()
@@ -273,26 +497,24 @@ public class ARScreenshotController : MonoBehaviour
 
 #if UNITY_EDITOR
 
-        // Simpan ke komputer saat diuji di Unity Editor.
         string folderPath = Path.Combine(
-            Application.dataPath, "../ScreenshotTest"
+            Application.dataPath,
+            "../ScreenshotTest"
         );
 
         if (!Directory.Exists(folderPath))
-        {
             Directory.CreateDirectory(folderPath);
-        }
 
         string filePath = Path.Combine(folderPath, fileName);
 
         File.WriteAllBytes(filePath, imageBytes);
 
         Debug.Log("Screenshot tersimpan di: " + filePath);
+
         ShowSaveToast("Screenshot berhasil disimpan!");
 
 #elif UNITY_ANDROID || UNITY_IOS
 
-        // Simpan ke galeri Android/iOS.
         NativeGallery.SaveImageToGallery(
             imageBytes,
             "AR_Kimia",
@@ -314,28 +536,44 @@ public class ARScreenshotController : MonoBehaviour
 
 #else
 
-        string folderPath = Path.Combine(Application.persistentDataPath, "Screenshots");
+        string folderPath = Path.Combine(
+            Application.persistentDataPath,
+            "Screenshots"
+        );
+
         if (!Directory.Exists(folderPath))
             Directory.CreateDirectory(folderPath);
+
         string filePath = Path.Combine(folderPath, fileName);
+
         File.WriteAllBytes(filePath, imageBytes);
+
         Debug.Log("Screenshot tersimpan di: " + filePath);
+
         ShowSaveToast("Screenshot berhasil disimpan!");
 
 #endif
     }
 
+    // =====================================
+    // 5. SHARE SCREENSHOT
+    // =====================================
+
     public void ShareScreenshot()
     {
         if (currentScreenshot == null)
         {
-            Debug.LogWarning("Belum ada screenshot untuk dibagikan.");
+            Debug.LogWarning(
+                "Belum ada screenshot untuk dibagikan."
+            );
             return;
         }
 
         byte[] imageBytes = currentScreenshot.EncodeToPNG();
+
         string fileName = "AR_Kimia_" +
             DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".png";
+
         string filePath = Path.Combine(
             Application.temporaryCachePath,
             fileName
@@ -343,21 +581,46 @@ public class ARScreenshotController : MonoBehaviour
 
         File.WriteAllBytes(filePath, imageBytes);
 
+#if UNITY_ANDROID || UNITY_IOS
+
         new NativeShare()
             .AddFile(filePath)
             .SetSubject("Screenshot AR Kimia")
             .SetText("Lihat hasil eksplorasi AR Kimia saya!")
             .Share();
+
+#else
+
+        Debug.LogWarning(
+            "Fitur share hanya dikonfigurasi untuk Android dan iOS."
+        );
+
+#endif
     }
 
     // =====================================
-    // 3. MEMBERSIHKAN MEMORI
+    // 6. KEMBALI KE AR CAMERA
+    // =====================================
+
+    public void CloseScreenshotPanel()
+    {
+        if (screenshotPanel != null)
+            screenshotPanel.SetActive(false);
+
+        RestoreUIAfterPanelClosed();
+
+        Debug.Log("Kembali ke halaman AR Camera.");
+    }
+
+    // =====================================
+    // 7. MEMBERSIHKAN MEMORI
     // =====================================
 
     private void OnDestroy()
     {
+        RestoreUIAfterPanelClosed();
+
         HideSaveToastImmediate();
-        RestoreHudVisibility();
 
         if (screenshotPreview != null)
             screenshotPreview.texture = null;
@@ -368,17 +631,4 @@ public class ARScreenshotController : MonoBehaviour
             currentScreenshot = null;
         }
     }
-
-    public void CloseScreenshotPanel()
-    {
-        HideSaveToastImmediate();
-
-        if (screenshotPanel != null)
-            screenshotPanel.SetActive(false);
-
-        RestoreHudVisibility();
-
-        Debug.Log("Kembali ke halaman AR Camera.");
-    }
-
 }

@@ -53,8 +53,17 @@ public class SidebarCollapse : MonoBehaviour
         }
     }
 
-    public void Toggle() => Set(!collapsed, false);
+    public void Toggle()
+    {
+        Set(!collapsed, false);
 
+        // Suara hanya saat pemain menekan tombol
+        if (AudioManager.Instance != null)
+        {
+            if (collapsed) AudioManager.Instance.PlayCancel();   // sidebar ditutup
+            else           AudioManager.Instance.PlayPopUp();    // sidebar dibuka
+        }
+    }
     public void SetCollapsed(bool value, bool instant = false) => Set(value, instant);
 
     void Pose(bool isCollapsed, out float sideX, out Vector2 btnPos)

@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+
 using ARKimia.Data;
 using ARKimia.Gameplay;
 
@@ -200,26 +202,36 @@ public class ElementSidebarUI : MonoBehaviour
 
         if (current == Tab.Unsur)
         {
-            IReadOnlyList<ElementSO> source = (onlyShowDiscovered && boundManager != null)
-                ? boundManager.DiscoveredElementOrder
-                : (db != null ? db.Elements : null);
+            IEnumerable<ElementSO> source;
 
-            if (source != null)
+            if (onlyShowDiscovered)
             {
-                for (int i = 0; i < source.Count; i++)
-                {
-                    ElementSO e = source[i];
-                    if (e == null || !Match(f, e.ElementName, e.Symbol, e.ElementId)) continue;
-                    var item = Instantiate(itemPrefab, listParent);
-                    item.name = $"SidebarItem_{e.Symbol}";
-                    item.gameObject.SetActive(true);
-                    bool unread = boundManager != null && boundManager.IsElementUnread(e);
-                    item.Setup(e, unread);
-                    count++;
-                }
+                // Hanya unsur yang sudah pernah di-scan / di-drop (tersimpan di progress)
+                source = boundManager != null
+                    ? boundManager.DiscoveredElementOrder.Where(x => x != null)
+                    : Enumerable.Empty<ElementSO>();
+            }
+            else
+            {
+                source = db != null ? db.Elements.Where(x => x != null) : Enumerable.Empty<ElementSO>();
+            }
+
+            foreach (var e in source.OrderBy(x => x.AtomicNumber))
+            {
+                if (!Match(f, e.displayName, e.Symbol)) continue;
+
+                var item = Instantiate(itemPrefab, listParent);
+                item.name = $"SidebarItem_{e.Symbol}";
+                item.gameObject.SetActive(true);
+
+                bool unread = boundManager != null && boundManager.IsElementUnread(e);
+                item.Setup(e, unread);
+
+                count++;
             }
         }
-        else
+
+        else if (current == Tab.Senyawa)
         {
             IReadOnlyList<CompoundSO> source = (onlyShowDiscovered && boundManager != null)
                 ? boundManager.DiscoveredCompoundOrder
@@ -230,12 +242,17 @@ public class ElementSidebarUI : MonoBehaviour
                 for (int i = 0; i < source.Count; i++)
                 {
                     CompoundSO c = source[i];
-                    if (c == null || !Match(f, c.CompoundName, c.ChemicalFormula, c.CompoundId)) continue;
+
+                    if (c == null || !Match(f, c.CompoundName, c.ChemicalFormula, c.CompoundId))
+                        continue;
+
                     var item = Instantiate(itemPrefab, listParent);
                     item.name = $"SidebarItem_{c.ChemicalFormula}";
                     item.gameObject.SetActive(true);
+
                     bool unread = boundManager != null && boundManager.IsCompoundUnread(c);
                     item.Setup(c, unread);
+
                     count++;
                 }
             }
@@ -247,7 +264,7 @@ public class ElementSidebarUI : MonoBehaviour
             if (count == 0)
                 emptyText.text = f.Length > 0
                     ? "Tidak ditemukan"
-                    : (current == Tab.Unsur ? "Belum ada unsur" : "Belum ada senyawa");
+                    : (current == Tab.Unsur ? "Scan kartu untuk menemukan unsur" : "Belum ada senyawa");
         }
 
         RefreshUnreadBadges();

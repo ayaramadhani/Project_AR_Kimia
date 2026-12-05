@@ -87,6 +87,7 @@ namespace ARKimia.UI
         private bool slotsBuilt;
         private bool glossaryBuilt;
         private bool buttonsWired;
+        private bool IsOpen => panelRoot != null && panelRoot.activeSelf;
 
         public static bool OpenOnNextSceneLoad;
 
@@ -252,9 +253,14 @@ namespace ARKimia.UI
 
         public void Open(BookTab tab = BookTab.Index)
         {
+            bool wasOpen = IsOpen;
+
             EnsureInitialized();
             if (panelRoot != null)
                 panelRoot.SetActive(true);
+
+            if (!wasOpen && AudioManager.Instance != null)
+                AudioManager.Instance.PlayPopUp();
 
             FitBookToViewport();
             SetTab(tab);
@@ -270,6 +276,9 @@ namespace ARKimia.UI
 
         public void Close()
         {
+            if (IsOpen && AudioManager.Instance != null)
+                AudioManager.Instance.PlayCancel();
+
             if (panelRoot != null)
                 panelRoot.SetActive(false);
         }
@@ -298,12 +307,17 @@ namespace ARKimia.UI
             if (element == null)
                 return;
 
+            bool wasOpen = IsOpen;
+
             EnsureInitialized();
             if (boundManager != null)
                 boundManager.MarkElementRead(element);
 
             if (panelRoot != null)
                 panelRoot.SetActive(true);
+
+            if (!wasOpen && AudioManager.Instance != null)
+                AudioManager.Instance.PlayPopUp();
 
             FitBookToViewport();
             currentTab = BookTab.Index;
@@ -317,10 +331,12 @@ namespace ARKimia.UI
             ResetScrollToTop(rightScrollRect);
         }
 
-        public void OpenCompound(CompoundSO compound)
+       public void OpenCompound(CompoundSO compound)
         {
             if (compound == null)
                 return;
+
+            bool wasOpen = IsOpen;
 
             EnsureInitialized();
             if (boundManager != null)
@@ -328,6 +344,9 @@ namespace ARKimia.UI
 
             if (panelRoot != null)
                 panelRoot.SetActive(true);
+
+            if (!wasOpen && AudioManager.Instance != null)
+                AudioManager.Instance.PlayPopUp();
 
             FitBookToViewport();
             currentTab = BookTab.Index;
@@ -366,15 +385,23 @@ namespace ARKimia.UI
                 return;
 
             if (bookmarkIndexButton != null)
-                bookmarkIndexButton.onClick.AddListener(() => SetTab(BookTab.Index));
+                bookmarkIndexButton.onClick.AddListener(() => OnBookmarkClicked(BookTab.Index));
             if (bookmarkGlosariumButton != null)
-                bookmarkGlosariumButton.onClick.AddListener(() => SetTab(BookTab.Glosarium));
+                bookmarkGlosariumButton.onClick.AddListener(() => OnBookmarkClicked(BookTab.Glosarium));
             if (closeButton != null)
                 closeButton.onClick.AddListener(Close);
             if (backdropButton != null)
                 backdropButton.onClick.AddListener(Close);
 
             buttonsWired = true;
+        }
+
+        private void OnBookmarkClicked(BookTab tab)
+        {
+            if (tab != currentTab && AudioManager.Instance != null)
+                AudioManager.Instance.PlaySelect();
+
+            SetTab(tab);
         }
 
         private void EnsureDatabaseLoaded()
@@ -714,8 +741,17 @@ namespace ARKimia.UI
 
         private void HandleSlotClicked(EncyclopediaBookSlotUI slot)
         {
-            if (slot == null || !IsSlotUnlocked(slot))
+            if (slot == null)
                 return;
+
+            if (!IsSlotUnlocked(slot))
+            {
+                // Item terkunci (belum ditemukan)
+                if (AudioManager.Instance != null) AudioManager.Instance.PlayCancel();
+                return;
+            }
+
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySelect();
 
             selectedSlot = slot;
             if (slot.Kind == EncyclopediaBookSlotUI.SlotKind.Element && boundManager != null)
@@ -732,6 +768,8 @@ namespace ARKimia.UI
         {
             if (index < 0 || index >= activeGlossaryTerms.Count)
                 return;
+
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySelect();
 
             selectedGlossaryIndex = index;
             RefreshGlossaryStates();

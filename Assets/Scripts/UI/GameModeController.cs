@@ -25,18 +25,21 @@ public class GameModeController : MonoBehaviour
         SceneManager.LoadScene("QuizScene");
     }
 
-    // Membuka Ensiklopedia (di dalam scene GameMode jika sudah terpasang)
+    // Membuka Ensiklopedia
     public void OpenEncyclopedia()
     {
         if (encyclopediaBook != null)
         {
-            Debug.Log("Tombol Ensiklopedia ditekan. Membuka buku Ensiklopedia di GameMode.");
+            Debug.Log("Membuka buku Ensiklopedia di GameMode.");
+
             encyclopediaBook.OpenIndex();
             return;
         }
 
-        Debug.Log("Tombol Ensiklopedia ditekan. Membuka ARScene -> Ensiklopedia.");
+        Debug.Log("Membuka ARScene -> Ensiklopedia.");
+
         ARKimia.UI.EncyclopediaBookUI.OpenOnNextSceneLoad = true;
+
         SceneManager.LoadScene("ARScene");
     }
 

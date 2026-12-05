@@ -310,8 +310,8 @@ namespace ARKimia.EditorTools
             drag49.ClampToBoundary();
 
             // 13. Right Sidebar (ElementSidebarUI, SidebarCollapse, Quickdrop, EncyclopediaBookUI) Integration
-            ElementSidebarUI rightSidebar = safeArea.GetComponentInChildren<ElementSidebarUI>(true);
-            SidebarCollapse sidebarCollapse = safeArea.GetComponentInChildren<SidebarCollapse>(true);
+            ElementSidebarUI rightSidebar = ui.GetComponentInChildren<ElementSidebarUI>(true);
+            SidebarCollapse sidebarCollapse = ui.GetComponentInChildren<SidebarCollapse>(true);
             DropVisualSpawner dropSpawner = UnityEngine.Object.FindAnyObjectByType<DropVisualSpawner>();
 
             Assert(rightSidebar != null && sidebarCollapse != null, "Case 13a failed: Right Sidebar (ElementSidebarUI + SidebarCollapse) missing in SafeArea.");
@@ -614,7 +614,7 @@ namespace ARKimia.EditorTools
             Camera mainCam = Camera.main != null ? Camera.main : UnityEngine.Object.FindAnyObjectByType<Camera>();
             Assert(mainCam != null && mainCam.GetComponent<UnityEngine.EventSystems.PhysicsRaycaster>() != null,
                 "Case 17a failed: ARCamera must have PhysicsRaycaster for ARDraggable3D.");
-            Assert(safeArea.GetComponentInChildren<ARDropZone>(true) != null,
+            Assert(ui.GetComponentInChildren<ARDropZone>(true) != null,
                 "Case 17a failed: ElementSidebar must have ARDropZone component.");
             Assert(UnityEngine.Object.FindAnyObjectByType<EncyclopediaPopup>(UnityEngine.FindObjectsInactive.Include) == null,
                 "Case 17a failed: Duplicate EncyclopediaPopup must not exist in ARScene.");
