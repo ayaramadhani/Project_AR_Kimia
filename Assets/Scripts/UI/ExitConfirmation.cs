@@ -20,7 +20,7 @@ public class ExitConfirmation : MonoBehaviour
     }
 
     // Menampilkan popup konfirmasi
-    public void ShowPopup()
+   public void ShowPopup()
     {
         if (popupPanel != null)
             popupPanel.SetActive(true);
@@ -28,6 +28,7 @@ public class ExitConfirmation : MonoBehaviour
             AudioManager.Instance.PlayPopUp();
 
         OnPopupOpened?.Invoke();
+        
     }
 
     // Menutup popup ketika pengguna memilih Tidak
