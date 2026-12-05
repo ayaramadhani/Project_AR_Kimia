@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d591c011e6487504fafffe9a3e1382e9, type: 3}
+  m_Name: CH4
+  m_EditorClassIdentifier: Assembly-CSharp::ARKimia.Data.CompoundSO
+  compoundId: CH4
+  compoundName: Metana
+  chemicalFormula: CH4
+  ingredients:
+  - element: {fileID: 11400000, guid: aa93b77820d5642438a13a6e7fc40e83, type: 2}
+    quantity: 1
+  - element: {fileID: 11400000, guid: 415c4befdbbc3534b9b13545f60d3873, type: 2}
+    quantity: 4
+  moleculeModelPrefab: {fileID: 5880720047262000392, guid: d49636471b711994a8566ed4e55f2015, type: 3}
+  icon: {fileID: 0}
+  description: Senyawa hidrokarbon paling sederhana yang tersusun dari satu atom
+    karbon dan empat atom hidrogen. Metana merupakan gas tidak berwarna dan mudah
+    terbakar yang menjadi salah satu komponen utama gas alam.
+  applications: Digunakan sebagai bahan bakar untuk memasak dan pembangkit listrik,
+    bahan baku produksi hidrogen, serta bahan baku dalam berbagai proses industri
+    kimia.
