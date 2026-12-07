@@ -632,6 +632,5 @@ namespace ARKimia.Tracking
                 rend.material.color = color;
             }
         }
-
     }
 }

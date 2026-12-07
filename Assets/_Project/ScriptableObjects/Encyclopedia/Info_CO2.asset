@@ -18,5 +18,6 @@ MonoBehaviour:
   description: Karbon dioksida tersusun dari satu atom karbon dan dua atom oksigen.
     Gas ini dihasilkan saat kita bernapas dan saat bahan bakar dibakar, serta dipakai
     tumbuhan dalam fotosintesis.
-  funFact: Es kering adalah karbon dioksida padat; ia tidak mencair, tetapi langsung
-    menguap menjadi gas.
+  funFact: Karbon dioksida diperlukan tumbuhan untuk fotosintesis, namun kelebihannya
+    memicu pemanasan global; menekan emisi CO<sub>2</sub> menjadi fokus SDG 13 (Penanganan
+    Perubahan Iklim).

@@ -18,5 +18,6 @@ MonoBehaviour:
   description: Metana tersusun dari satu atom karbon dan empat atom hidrogen. Metana
     adalah komponen utama gas alam dan mudah terbakar. Gas ini juga dihasilkan oleh
     pembusukan bahan organik di rawa dan oleh hewan pemamah biak.
-  funFact: Metana adalah gas rumah kaca; per molekul, ia memerangkap panas jauh lebih
-    banyak daripada karbon dioksida.
+  funFact: Metana adalah gas rumah kaca kuat, tetapi bila ditangkap dari limbah organik
+    dapat menjadi biogas untuk SDG 7 (Energi Bersih) dan SDG 13 (Penanganan Perubahan
+    Iklim).

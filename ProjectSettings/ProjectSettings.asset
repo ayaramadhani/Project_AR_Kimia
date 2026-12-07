@@ -966,11 +966,11 @@ PlayerSettings:
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
   enableDirectStorage: 0
-  cloudProjectId: ff34f008-8c9c-4d44-ab96-f2dad8bbec2b
+  cloudProjectId: e6155413-24bd-4cef-aaa8-b53cdb4b0dad
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Project_AR_Kimia
-  organizationId: nurhidayahramadhani002
+  projectName: AR-Kimia
+  organizationId: lock_on732
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
