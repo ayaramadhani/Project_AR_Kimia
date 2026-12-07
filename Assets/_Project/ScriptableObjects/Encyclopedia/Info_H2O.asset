@@ -18,5 +18,6 @@ MonoBehaviour:
   description: Air tersusun dari dua atom hidrogen dan satu atom oksigen yang terikat
     secara kovalen. Molekulnya bersifat polar sehingga air dapat melarutkan banyak
     zat dan menjadi pelarut penting bagi kehidupan.
-  funFact: Air termasuk sedikit zat yang lebih ringan saat membeku; itulah sebabnya
-    es mengapung di atas air.
+  funFact: Es lebih ringan dari air cair sehingga kehidupan perairan bertahan saat
+    membeku; menjaga ketersediaan air bersih mendukung SDG 6 (Akses Air Bersih dan
+    Sanitasi).

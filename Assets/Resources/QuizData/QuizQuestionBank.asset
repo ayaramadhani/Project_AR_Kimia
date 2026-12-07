@@ -37,12 +37,12 @@ MonoBehaviour:
     optionC: Kalium dan Klorin
     optionD: Natrium dan Klorin
     correctOptionIndex: 3
-  - questionText: Selain sebagai arang dan intan, unsur Karbon (C) di alam juga ditemukan
-      dalam bentuk...
-    optionA: Grafit
-    optionB: Kuarsa
-    optionC: Sulfur
-    optionD: Hematit
+  - questionText: Penggunaan Hidrogen (H) hijau sebagai bahan bakar bersih yang hanya
+      menghasilkan uap air mendukung...
+    optionA: SDG 7 (Energi Bersih dan Terjangkau)
+    optionB: SDG 2 (Mengakhiri Kelaparan)
+    optionC: SDG 5 (Kesetaraan Gender)
+    optionD: SDG 16 (Perdamaian dan Keadilan)
     correctOptionIndex: 0
   - questionText: Sekitar 78% udara yang kita hirup di atmosfer Bumi tersusun oleh
       gas...
@@ -70,8 +70,8 @@ MonoBehaviour:
     optionC: Klorin (Cl)
     optionD: Belerang (S)
     correctOptionIndex: 0
-  - questionText: Sekitar 99% mineral ini di tubuh manusia tersimpan di tulang dan
-      gigi. Unsur tersebut adalah...
+  - questionText: Mineral yang 99% tersimpan di tulang dan gigi serta penting mendukung
+      SDG 3 (Kesehatan yang Baik) adalah...
     optionA: Besi (Fe)
     optionB: Kalsium (Ca)
     optionC: Natrium (Na)
@@ -103,12 +103,12 @@ MonoBehaviour:
     optionC: Karena mudah menguap menjadi gas
     optionD: Agar tidak membeku menjadi es
     correctOptionIndex: 1
-  - questionText: Gas berbau menyengat yang mudah larut dalam air dan menjadi bahan
-      utama pupuk adalah...
-    optionA: Metana
-    optionB: Karbon Dioksida
-    optionC: Amonia
-    optionD: Oksigen
+  - questionText: Amonia (NH3) menjadi bahan baku utama pupuk untuk ketahanan pangan,
+      sehingga berkaitan erat dengan...
+    optionA: SDG 6 (Akses Air Bersih dan Sanitasi)
+    optionB: SDG 14 (Menjaga Ekosistem Laut)
+    optionC: SDG 2 (Mengakhiri Kelaparan)
+    optionD: SDG 5 (Kesetaraan Gender)
     correctOptionIndex: 2
   - questionText: Ikatan kimia yang terbentuk karena serah terima elektron antara
       atom logam dan nonlogam disebut...
@@ -150,30 +150,31 @@ MonoBehaviour:
     optionC: 1 atom Kalsium dan 2 atom Oksigen
     optionD: 2 atom Karbon dan 2 atom Oksigen
     correctOptionIndex: 0
-  - questionText: Unsur nonlogam berwarna kuning cerah yang banyak ditemukan di kawah
-      gunung berapi adalah...
-    optionA: Klorin (Cl)
-    optionB: Belerang (S)
-    optionC: Magnesium (Mg)
-    optionD: Nitrogen (N)
+  - questionText: Penggunaan Klorin (Cl) dalam kadar aman untuk membunuh kuman pada
+      air minum mendukung pencapaian...
+    optionA: SDG 9 (Infrastruktur, Industri dan Inovasi)
+    optionB: SDG 6 (Akses Air Bersih dan Sanitasi)
+    optionC: SDG 7 (Energi Bersih dan Terjangkau)
+    optionD: SDG 15 (Menjaga Ekosistem Darat)
     correctOptionIndex: 1
-  - questionText: Manakah di antara berikut ini yang termasuk unsur kimia tunggal?
-    optionA: Air (H2O)
-    optionB: Garam Dapur (NaCl)
-    optionC: Klorin (Cl)
-    optionD: Metana (CH4)
+  - questionText: Unsur Besi (Fe) merupakan bahan utama baja untuk jembatan dan bangunan
+      modern yang mendukung...
+    optionA: SDG 6 (Akses Air Bersih dan Sanitasi)
+    optionB: SDG 14 (Menjaga Ekosistem Laut)
+    optionC: SDG 9 (Infrastruktur, Industri dan Inovasi)
+    optionD: SDG 2 (Mengakhiri Kelaparan)
     correctOptionIndex: 2
-  - questionText: Es kering (dry ice) yang langsung menyublim menjadi gas merupakan
-      bentuk padat dari...
-    optionA: Amonia (NH3)
-    optionB: Metana (CH4)
-    optionC: Oksigen (O2)
-    optionD: Karbon Dioksida (CO2)
+  - questionText: Pengendalian emisi gas rumah kaca seperti Karbon Dioksida (CO2)
+      dan Metana (CH4) menjadi fokus utama...
+    optionA: SDG 2 (Mengakhiri Kelaparan)
+    optionB: SDG 3 (Kesehatan yang Baik dan Kesejahteraan)
+    optionC: SDG 6 (Akses Air Bersih dan Sanitasi)
+    optionD: SDG 13 (Penanganan Perubahan Iklim)
     correctOptionIndex: 3
-  - questionText: Satuan terkecil dari suatu unsur kimia yang masih mempertahankan
-      sifat unsur tersebut adalah...
-    optionA: Atom
-    optionB: Senyawa
-    optionC: Larutan
-    optionD: Kristal
+  - questionText: Gas Metana (CH4) dari limbah organik dapat ditangkap menjadi biogas
+      untuk mendukung...
+    optionA: SDG 7 (Energi Bersih) dan SDG 13 (Perubahan Iklim)
+    optionB: SDG 5 (Kesetaraan Gender) dan SDG 10
+    optionC: SDG 16 (Perdamaian dan Kelembagaan Kuat)
+    optionD: SDG 14 (Menjaga Ekosistem Laut)
     correctOptionIndex: 0
